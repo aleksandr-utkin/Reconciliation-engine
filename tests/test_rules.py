@@ -1,4 +1,4 @@
-from recon_main_file import group_reason, amount_at_risk, line_outcome
+from recon import group_reason, amount_at_risk, line_outcome
 
 def make_line(**kw):
     base = {"receiver_state": "Neutral", "entity_ok": True,

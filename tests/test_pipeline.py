@@ -3,7 +3,7 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 import pandas as pd
-from recon_main_file import run_reconciliation
+from recon import run_reconciliation
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 NAN = float("nan")
