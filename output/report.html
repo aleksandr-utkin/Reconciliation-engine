@@ -19,25 +19,25 @@
 </style></head><body>
 <h1>Reconciliation report</h1>
 <div class="sum">
-  <div><b>328</b>already affirmed before</div>
-  <div><b>335</b>affirmed by the engine</div>
-  <div><b>31</b>breaks left for the analyst</div>
-  <div><b>30</b>out of scope: 18 lines flagged ignore,
-    12 trades with manual invoicing</div>
+  <div><b>70</b>already affirmed before</div>
+  <div><b>55</b>affirmed by the engine</div>
+  <div><b>29</b>breaks left for the analyst</div>
+  <div><b>10</b>out of scope: 5 lines flagged ignore,
+    5 trades with manual invoicing</div>
 </div>
 <h2>Breaks, most urgent first</h2>
 
 <details class="brk">
   <summary>
     <b>NO_LINE</b>
-    <span>PUS0042 · FGBL DEC 2026 · 2026-09-01</span>
-    <span class="amt">250.00</span>
-    <span>59 d</span>
+    <span>BET0201 · I DEC 2026 · 2026-03-23</span>
+    <span class="amt">375.00</span>
+    <span>4 d</span>
   </summary>
   <div class="body">
     <p><b>Why:</b> We have trades but no settlement line, so the fee is not claimed.</p>
     <p><b>Next step:</b> Check whether the line exists under different details (date, client, contract). If it is missing, ask for it to be created on the settlement platform, otherwise we will not be paid.</p>
-    <p>Our side: volume 500.0, amount 250.00.
+    <p>Our side: volume 500.0, amount 375.00.
        Platform: volume nan, amount -.</p>
     <h4>Our trades</h4><table class="dataframe">
   <thead>
@@ -51,29 +51,87 @@
   </thead>
   <tbody>
     <tr>
-      <td>ET00008</td>
-      <td>PUS 0042MRX002</td>
+      <td>TR00143</td>
+      <td>BET 0201BMT002</td>
+      <td>500</td>
+      <td>0.75</td>
+      <td>375.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><p>No line on the platform.</p>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>WRONG_ENTITY</b>
+    <span>ALP0102 · I JUN 2027 · 2026-03-06</span>
+    <span class="amt">250.00</span>
+    <span>21 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> The line was sent to the wrong legal entity: the entity in client_group_code does not match participant_id.</p>
+    <p><b>Next step:</b> Do not affirm. Ask the payer to cancel the line and resubmit it under the correct legal entity.</p>
+    <p>Our side: volume 500.0, amount 250.00.
+       Platform: volume 500.0, amount 250.00.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00042</td>
+      <td>ALP 0102DLS001</td>
       <td>500</td>
       <td>0.5</td>
       <td>250.0</td>
     </tr>
   </tbody>
 </table>
-    <h4>Platform lines</h4><p>No line on the platform.</p>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL5482624860</td>
+      <td>DEMOBET</td>
+      <td>500</td>
+      <td>0.5</td>
+      <td>250.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
   </div>
 </details>
 <details class="brk">
   <summary>
     <b>NO_TRADE</b>
-    <span>PUK0023 · SR3 DEC 2026 · 2026-10-08</span>
-    <span class="amt">187.50</span>
-    <span>22 d</span>
+    <span>BET0201 · FGBL DEC 2026 · 2026-03-26</span>
+    <span class="amt">150.00</span>
+    <span>1 d</span>
   </summary>
   <div class="body">
     <p><b>Why:</b> Settlement line has no matching trade in our exchange data.</p>
     <p><b>Next step:</b> Check whether the trade is missing or mis-booked on our side (date, account, contract). If no trade exists, do not affirm and ask the payer to withdraw the line.</p>
     <p>Our side: volume nan, amount -.
-       Platform: volume 250.0, amount 187.50.</p>
+       Platform: volume 300.0, amount 150.00.</p>
     <h4>Our trades</h4><p>No trades on our side.</p>
     <h4>Platform lines</h4><table class="dataframe">
   <thead>
@@ -89,163 +147,12 @@
   </thead>
   <tbody>
     <tr>
-      <td>ATL4520482003</td>
-      <td>PRSMPUK</td>
-      <td>250</td>
-      <td>0.75</td>
-      <td>187.5</td>
-      <td>Neutral</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>WRONG_ENTITY</b>
-    <span>PUK0023 · I JUN 2027 · 2026-10-20</span>
-    <span class="amt">187.50</span>
-    <span>10 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> The line was sent to the wrong legal entity: the entity in client_group_code does not match participant_id.</p>
-    <p><b>Next step:</b> Do not affirm. Ask the payer to cancel the line and resubmit it under the correct legal entity.</p>
-    <p>Our side: volume 250.0, amount 187.50.
-       Platform: volume 250.0, amount 187.50.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00585</td>
-      <td>PUK 0023LNQ001</td>
-      <td>250</td>
-      <td>0.75</td>
-      <td>187.5</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL7046436650</td>
-      <td>PRSMPUS</td>
-      <td>250</td>
-      <td>0.75</td>
-      <td>187.5</td>
-      <td>Neutral</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>NO_LINE</b>
-    <span>PUS0042 · SR3 DEC 2026 · 2026-10-19</span>
-    <span class="amt">180.00</span>
-    <span>11 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> We have trades but no settlement line, so the fee is not claimed.</p>
-    <p><b>Next step:</b> Check whether the line exists under different details (date, client, contract). If it is missing, ask for it to be created on the settlement platform, otherwise we will not be paid.</p>
-    <p>Our side: volume 200.0, amount 180.00.
-       Platform: volume nan, amount -.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00570</td>
-      <td>PUS 0042MRX002</td>
-      <td>200</td>
-      <td>0.9</td>
-      <td>180.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><p>No line on the platform.</p>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>REJECTED</b>
-    <span>PUK0011 · SR3 JUN 2027 · 2026-09-03</span>
-    <span class="amt">150.00</span>
-    <span>57 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> The payer (clearing broker) rejected the line.</p>
-    <p><b>Next step:</b> Contact the clearing broker to find out why it rejected the line, fix the cause and ask them to approve again.</p>
-    <p>Our side: volume 250.0, amount 150.00.
-       Platform: volume 250.0, amount 150.00.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00050</td>
-      <td>PUK 0011TBC002</td>
-      <td>250</td>
-      <td>0.6</td>
+      <td>STL7088949191</td>
+      <td>DEMOBET</td>
+      <td>300</td>
+      <td>0.5</td>
       <td>150.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL8544173735</td>
-      <td>PRSMPUK</td>
-      <td>250</td>
-      <td>0.6</td>
-      <td>150.0</td>
-      <td>Rejected</td>
+      <td>Neutral</td>
       <td>Neutral</td>
     </tr>
   </tbody>
@@ -254,36 +161,17 @@
 </details>
 <details class="brk">
   <summary>
-    <b>RATE_DIFF</b>
-    <span>PUS0042 · I MAR 2027 · 2026-10-21</span>
-    <span class="amt">100.00</span>
-    <span>9 d</span>
+    <b>NO_TRADE</b>
+    <span>BET0201 · I MAR 2027 · 2026-03-05</span>
+    <span class="amt">125.00</span>
+    <span>22 d</span>
   </summary>
   <div class="body">
-    <p><b>Why:</b> Fee rate on the settlement line differs from the rate in our exchange data.</p>
-    <p><b>Next step:</b> Check the rate in the give-up agreement. If the line is wrong, ask the payer to amend it; if our rate is wrong, correct it. Do not affirm until the rates agree.</p>
-    <p>Our side: volume 250.0, amount 225.00.
+    <p><b>Why:</b> Settlement line has no matching trade in our exchange data.</p>
+    <p><b>Next step:</b> Check whether the trade is missing or mis-booked on our side (date, account, contract). If no trade exists, do not affirm and ask the payer to withdraw the line.</p>
+    <p>Our side: volume nan, amount -.
        Platform: volume 250.0, amount 125.00.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00600</td>
-      <td>PUS 0042KWB002</td>
-      <td>250</td>
-      <td>0.9</td>
-      <td>225.0</td>
-    </tr>
-  </tbody>
-</table>
+    <h4>Our trades</h4><p>No trades on our side.</p>
     <h4>Platform lines</h4><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -298,85 +186,11 @@
   </thead>
   <tbody>
     <tr>
-      <td>ATL8250904464</td>
-      <td>PRSMPUS</td>
+      <td>STL2554145481</td>
+      <td>DEMOBET</td>
       <td>250</td>
       <td>0.5</td>
       <td>125.0</td>
-      <td>Approved</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>NO_LINE</b>
-    <span>PUK0011 · I MAR 2027 · 2026-10-21</span>
-    <span class="amt">90.00</span>
-    <span>9 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> We have trades but no settlement line, so the fee is not claimed.</p>
-    <p><b>Next step:</b> Check whether the line exists under different details (date, client, contract). If it is missing, ask for it to be created on the settlement platform, otherwise we will not be paid.</p>
-    <p>Our side: volume 150.0, amount 90.00.
-       Platform: volume nan, amount -.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00605</td>
-      <td>PUK 0011TBC002</td>
-      <td>150</td>
-      <td>0.6</td>
-      <td>90.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><p>No line on the platform.</p>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>NO_TRADE</b>
-    <span>PUS0031 · I DEC 2026 · 2026-09-08</span>
-    <span class="amt">87.50</span>
-    <span>52 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> Settlement line has no matching trade in our exchange data.</p>
-    <p><b>Next step:</b> Check whether the trade is missing or mis-booked on our side (date, account, contract). If no trade exists, do not affirm and ask the payer to withdraw the line.</p>
-    <p>Our side: volume nan, amount -.
-       Platform: volume 250.0, amount 87.50.</p>
-    <h4>Our trades</h4><p>No trades on our side.</p>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL9111056313</td>
-      <td>PRSMPUS</td>
-      <td>250</td>
-      <td>0.35</td>
-      <td>87.5</td>
       <td>Neutral</td>
       <td>Neutral</td>
     </tr>
@@ -387,304 +201,14 @@
 <details class="brk">
   <summary>
     <b>REJECTED</b>
-    <span>PUK0057 · I MAR 2027 · 2026-10-08</span>
-    <span class="amt">70.00</span>
-    <span>22 d</span>
+    <span>BET0202 · SR3 MAR 2027 · 2026-03-17</span>
+    <span class="amt">120.00</span>
+    <span>10 d</span>
   </summary>
   <div class="body">
     <p><b>Why:</b> The payer (clearing broker) rejected the line.</p>
     <p><b>Next step:</b> Contact the clearing broker to find out why it rejected the line, fix the cause and ask them to approve again.</p>
-    <p>Our side: volume 200.0, amount 70.00.
-       Platform: volume 200.0, amount 70.00.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00456</td>
-      <td>PUK 0057LNQ001</td>
-      <td>200</td>
-      <td>0.35</td>
-      <td>70.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL5639006616</td>
-      <td>PRSMPUK</td>
-      <td>200</td>
-      <td>0.35</td>
-      <td>70.0</td>
-      <td>Rejected</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>VOLUME_DIFF</b>
-    <span>PUK0023 · SR3 MAR 2027 · 2026-09-08</span>
-    <span class="amt">37.50</span>
-    <span>52 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> Settlement volume differs from our booked trades.</p>
-    <p><b>Next step:</b> Compare our trades with the line. If our booking is wrong, fix it; if the line is wrong, ask the payer to correct it. Affirm only once the volumes agree.</p>
-    <p>Our side: volume 200.0, amount 150.00.
-       Platform: volume 250.0, amount 187.50.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00092</td>
-      <td>PUK 0023KWB003</td>
-      <td>200</td>
-      <td>0.75</td>
-      <td>150.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL7936871956</td>
-      <td>PRSMPUK</td>
-      <td>250</td>
-      <td>0.75</td>
-      <td>187.5</td>
-      <td>Neutral</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>RATE_DIFF</b>
-    <span>PUS0031 · SR3 JUN 2027 · 2026-10-08</span>
-    <span class="amt">37.50</span>
-    <span>22 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> Fee rate on the settlement line differs from the rate in our exchange data.</p>
-    <p><b>Next step:</b> Check the rate in the give-up agreement. If the line is wrong, ask the payer to amend it; if our rate is wrong, correct it. Do not affirm until the rates agree.</p>
-    <p>Our side: volume 250.0, amount 187.50.
-       Platform: volume 250.0, amount 225.00.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00450</td>
-      <td>PUS 0031KWB002</td>
-      <td>250</td>
-      <td>0.75</td>
-      <td>187.5</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL7245558668</td>
-      <td>PRSMPUS</td>
-      <td>250</td>
-      <td>0.9</td>
-      <td>225.0</td>
-      <td>Neutral</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>RATE_DIFF</b>
-    <span>PUS0042 · SR3 JUN 2027 · 2026-09-28</span>
-    <span class="amt">30.00</span>
-    <span>32 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> Fee rate on the settlement line differs from the rate in our exchange data.</p>
-    <p><b>Next step:</b> Check the rate in the give-up agreement. If the line is wrong, ask the payer to amend it; if our rate is wrong, correct it. Do not affirm until the rates agree.</p>
-    <p>Our side: volume 200.0, amount 180.00.
-       Platform: volume 200.0, amount 150.00.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00313</td>
-      <td>PUS 0042TBC002</td>
-      <td>200</td>
-      <td>0.9</td>
-      <td>180.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL1641759132</td>
-      <td>PRSMPUS</td>
-      <td>200</td>
-      <td>0.75</td>
-      <td>150.0</td>
-      <td>Neutral</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>RATE_DIFF</b>
-    <span>PUS0031 · SR3 JUN 2027 · 2026-10-07</span>
-    <span class="amt">30.00</span>
-    <span>23 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> Fee rate on the settlement line differs from the rate in our exchange data.</p>
-    <p><b>Next step:</b> Check the rate in the give-up agreement. If the line is wrong, ask the payer to amend it; if our rate is wrong, correct it. Do not affirm until the rates agree.</p>
-    <p>Our side: volume 200.0, amount 150.00.
-       Platform: volume 200.0, amount 180.00.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00430</td>
-      <td>PUS 0031KWB002</td>
-      <td>200</td>
-      <td>0.75</td>
-      <td>150.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL6959853784</td>
-      <td>PRSMPUS</td>
-      <td>200</td>
-      <td>0.9</td>
-      <td>180.0</td>
-      <td>Approved</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>RATE_DIFF</b>
-    <span>PUS0031 · SR3 DEC 2026 · 2026-10-07</span>
-    <span class="amt">30.00</span>
-    <span>23 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> Fee rate on the settlement line differs from the rate in our exchange data.</p>
-    <p><b>Next step:</b> Check the rate in the give-up agreement. If the line is wrong, ask the payer to amend it; if our rate is wrong, correct it. Do not affirm until the rates agree.</p>
-    <p>Our side: volume 200.0, amount 150.00.
+    <p>Our side: volume 200.0, amount 120.00.
        Platform: volume 200.0, amount 120.00.</p>
     <h4>Our trades</h4><table class="dataframe">
   <thead>
@@ -698,69 +222,11 @@
   </thead>
   <tbody>
     <tr>
-      <td>ET00434</td>
-      <td>PUS 0031KWB002</td>
-      <td>200</td>
-      <td>0.75</td>
-      <td>150.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL3991406267</td>
-      <td>PRSMPUS</td>
+      <td>TR00104</td>
+      <td>BET 0202DLS001</td>
       <td>200</td>
       <td>0.6</td>
       <td>120.0</td>
-      <td>Neutral</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>REJECTED</b>
-    <span>PUK0011 · I JUN 2027 · 2026-10-08</span>
-    <span class="amt">30.00</span>
-    <span>22 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> The payer (clearing broker) rejected the line.</p>
-    <p><b>Next step:</b> Contact the clearing broker to find out why it rejected the line, fix the cause and ask them to approve again.</p>
-    <p>Our side: volume 50.0, amount 30.00.
-       Platform: volume 50.0, amount 30.00.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00449</td>
-      <td>PUK 0011MRX001</td>
-      <td>50</td>
-      <td>0.6</td>
-      <td>30.0</td>
     </tr>
   </tbody>
 </table>
@@ -778,11 +244,11 @@
   </thead>
   <tbody>
     <tr>
-      <td>ATL2935419425</td>
-      <td>PRSMPUK</td>
-      <td>50</td>
+      <td>STL5150090143</td>
+      <td>DEMOBET</td>
+      <td>200</td>
       <td>0.6</td>
-      <td>30.0</td>
+      <td>120.0</td>
       <td>Rejected</td>
       <td>Neutral</td>
     </tr>
@@ -792,16 +258,16 @@
 </details>
 <details class="brk">
   <summary>
-    <b>RATE_DIFF</b>
-    <span>PUK0057 · SR3 JUN 2027 · 2026-10-09</span>
-    <span class="amt">30.00</span>
-    <span>21 d</span>
+    <b>REJECTED</b>
+    <span>ALP0101 · I MAR 2027 · 2026-03-19</span>
+    <span class="amt">112.50</span>
+    <span>8 d</span>
   </summary>
   <div class="body">
-    <p><b>Why:</b> Fee rate on the settlement line differs from the rate in our exchange data.</p>
-    <p><b>Next step:</b> Check the rate in the give-up agreement. If the line is wrong, ask the payer to amend it; if our rate is wrong, correct it. Do not affirm until the rates agree.</p>
-    <p>Our side: volume 200.0, amount 120.00.
-       Platform: volume 200.0, amount 150.00.</p>
+    <p><b>Why:</b> The payer (clearing broker) rejected the line.</p>
+    <p><b>Next step:</b> Contact the clearing broker to find out why it rejected the line, fix the cause and ask them to approve again.</p>
+    <p>Our side: volume 150.0, amount 112.50.
+       Platform: volume 150.0, amount 112.50.</p>
     <h4>Our trades</h4><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -814,68 +280,17 @@
   </thead>
   <tbody>
     <tr>
-      <td>ET00473</td>
-      <td>PUK 0057KWB002</td>
-      <td>200</td>
-      <td>0.6</td>
-      <td>120.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL6842939977</td>
-      <td>PRSMPUK</td>
-      <td>200</td>
+      <td>TR00120</td>
+      <td>ALP 0101AXR001</td>
+      <td>50</td>
       <td>0.75</td>
-      <td>150.0</td>
-      <td>Neutral</td>
-      <td>Neutral</td>
+      <td>37.5</td>
     </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>VOLUME_DIFF</b>
-    <span>PUK0011 · SR3 JUN 2027 · 2026-09-23</span>
-    <span class="amt">25.00</span>
-    <span>37 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> Settlement volume differs from our booked trades.</p>
-    <p><b>Next step:</b> Compare our trades with the line. If our booking is wrong, fix it; if the line is wrong, ask the payer to correct it. Affirm only once the volumes agree.</p>
-    <p>Our side: volume 150.0, amount 75.00.
-       Platform: volume 200.0, amount 100.00.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
     <tr>
-      <td>ET00259</td>
-      <td>PUK 0011TBC002</td>
-      <td>150</td>
-      <td>0.5</td>
+      <td>TR00123</td>
+      <td>ALP 0101DLS001</td>
+      <td>100</td>
+      <td>0.75</td>
       <td>75.0</td>
     </tr>
   </tbody>
@@ -894,12 +309,21 @@
   </thead>
   <tbody>
     <tr>
-      <td>ATL7668577050</td>
-      <td>PRSMPUK</td>
-      <td>200</td>
-      <td>0.5</td>
-      <td>100.0</td>
+      <td>STL2606152369</td>
+      <td>DEMOALP</td>
+      <td>100</td>
+      <td>0.75</td>
+      <td>75.0</td>
       <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+    <tr>
+      <td>STL5645459980</td>
+      <td>DEMOALP</td>
+      <td>50</td>
+      <td>0.75</td>
+      <td>37.5</td>
+      <td>Rejected</td>
       <td>Neutral</td>
     </tr>
   </tbody>
@@ -908,16 +332,16 @@
 </details>
 <details class="brk">
   <summary>
-    <b>VOLUME_DIFF</b>
-    <span>PUK0011 · FGBL DEC 2026 · 2026-10-29</span>
-    <span class="amt">25.00</span>
-    <span>1 d</span>
+    <b>REJECTED</b>
+    <span>ALP0101 · I MAR 2027 · 2026-03-19</span>
+    <span class="amt">112.50</span>
+    <span>8 d</span>
   </summary>
   <div class="body">
-    <p><b>Why:</b> Settlement volume differs from our booked trades.</p>
-    <p><b>Next step:</b> Compare our trades with the line. If our booking is wrong, fix it; if the line is wrong, ask the payer to correct it. Affirm only once the volumes agree.</p>
-    <p>Our side: volume 100.0, amount 50.00.
-       Platform: volume 50.0, amount 25.00.</p>
+    <p><b>Why:</b> The payer (clearing broker) rejected the line.</p>
+    <p><b>Next step:</b> Contact the clearing broker to find out why it rejected the line, fix the cause and ask them to approve again.</p>
+    <p>Our side: volume 150.0, amount 112.50.
+       Platform: volume 150.0, amount 112.50.</p>
     <h4>Our trades</h4><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -930,8 +354,803 @@
   </thead>
   <tbody>
     <tr>
-      <td>ET00707</td>
-      <td>PUK 0011MRX001</td>
+      <td>TR00120</td>
+      <td>ALP 0101AXR001</td>
+      <td>50</td>
+      <td>0.75</td>
+      <td>37.5</td>
+    </tr>
+    <tr>
+      <td>TR00123</td>
+      <td>ALP 0101DLS001</td>
+      <td>100</td>
+      <td>0.75</td>
+      <td>75.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL2606152369</td>
+      <td>DEMOALP</td>
+      <td>100</td>
+      <td>0.75</td>
+      <td>75.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+    <tr>
+      <td>STL5645459980</td>
+      <td>DEMOALP</td>
+      <td>50</td>
+      <td>0.75</td>
+      <td>37.5</td>
+      <td>Rejected</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>REJECTED</b>
+    <span>BET0202 · I MAR 2027 · 2026-03-10</span>
+    <span class="amt">105.00</span>
+    <span>17 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> The payer (clearing broker) rejected the line.</p>
+    <p><b>Next step:</b> Contact the clearing broker to find out why it rejected the line, fix the cause and ask them to approve again.</p>
+    <p>Our side: volume 300.0, amount 105.00.
+       Platform: volume 300.0, amount 105.00.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00054</td>
+      <td>BET 0202DLS001</td>
+      <td>300</td>
+      <td>0.35</td>
+      <td>105.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL9049270990</td>
+      <td>DEMOBET</td>
+      <td>300</td>
+      <td>0.35</td>
+      <td>105.0</td>
+      <td>Rejected</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>NO_TRADE</b>
+    <span>ALP0101 · SR3 DEC 2026 · 2026-03-18</span>
+    <span class="amt">56.25</span>
+    <span>9 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> Settlement line has no matching trade in our exchange data.</p>
+    <p><b>Next step:</b> Check whether the trade is missing or mis-booked on our side (date, account, contract). If no trade exists, do not affirm and ask the payer to withdraw the line.</p>
+    <p>Our side: volume nan, amount -.
+       Platform: volume 75.0, amount 56.25.</p>
+    <h4>Our trades</h4><p>No trades on our side.</p>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL7767834064</td>
+      <td>DEMOALP</td>
+      <td>75</td>
+      <td>0.75</td>
+      <td>56.25</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>REJECTED</b>
+    <span>ALP0101 · FGBL DEC 2026 · 2026-03-25</span>
+    <span class="amt">52.50</span>
+    <span>2 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> The payer (clearing broker) rejected the line.</p>
+    <p><b>Next step:</b> Contact the clearing broker to find out why it rejected the line, fix the cause and ask them to approve again.</p>
+    <p>Our side: volume 150.0, amount 52.50.
+       Platform: volume 150.0, amount 52.50.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00152</td>
+      <td>ALP 0101CVN003</td>
+      <td>50</td>
+      <td>0.35</td>
+      <td>17.5</td>
+    </tr>
+    <tr>
+      <td>TR00156</td>
+      <td>ALP 0101AXR001</td>
+      <td>100</td>
+      <td>0.35</td>
+      <td>35.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL3204833223</td>
+      <td>DEMOALP</td>
+      <td>50</td>
+      <td>0.35</td>
+      <td>17.5</td>
+      <td>Rejected</td>
+      <td>Neutral</td>
+    </tr>
+    <tr>
+      <td>STL5983503547</td>
+      <td>DEMOALP</td>
+      <td>100</td>
+      <td>0.35</td>
+      <td>35.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>REJECTED</b>
+    <span>ALP0101 · FGBL DEC 2026 · 2026-03-25</span>
+    <span class="amt">52.50</span>
+    <span>2 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> The payer (clearing broker) rejected the line.</p>
+    <p><b>Next step:</b> Contact the clearing broker to find out why it rejected the line, fix the cause and ask them to approve again.</p>
+    <p>Our side: volume 150.0, amount 52.50.
+       Platform: volume 150.0, amount 52.50.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00152</td>
+      <td>ALP 0101CVN003</td>
+      <td>50</td>
+      <td>0.35</td>
+      <td>17.5</td>
+    </tr>
+    <tr>
+      <td>TR00156</td>
+      <td>ALP 0101AXR001</td>
+      <td>100</td>
+      <td>0.35</td>
+      <td>35.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL3204833223</td>
+      <td>DEMOALP</td>
+      <td>50</td>
+      <td>0.35</td>
+      <td>17.5</td>
+      <td>Rejected</td>
+      <td>Neutral</td>
+    </tr>
+    <tr>
+      <td>STL5983503547</td>
+      <td>DEMOALP</td>
+      <td>100</td>
+      <td>0.35</td>
+      <td>35.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>WRONG_ENTITY</b>
+    <span>ALP0101 · FGBL DEC 2026 · 2026-03-24</span>
+    <span class="amt">26.25</span>
+    <span>3 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> The line was sent to the wrong legal entity: the entity in client_group_code does not match participant_id.</p>
+    <p><b>Next step:</b> Do not affirm. Ask the payer to cancel the line and resubmit it under the correct legal entity.</p>
+    <p>Our side: volume 75.0, amount 26.25.
+       Platform: volume 75.0, amount 26.25.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00147</td>
+      <td>ALP 0101BMT002</td>
+      <td>75</td>
+      <td>0.35</td>
+      <td>26.25</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL7860121241</td>
+      <td>DEMOBET</td>
+      <td>75</td>
+      <td>0.35</td>
+      <td>26.25</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>NO_LINE</b>
+    <span>BET0202 · FGBL DEC 2026 · 2026-03-24</span>
+    <span class="amt">26.25</span>
+    <span>3 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> We have trades but no settlement line, so the fee is not claimed.</p>
+    <p><b>Next step:</b> Check whether the line exists under different details (date, client, contract). If it is missing, ask for it to be created on the settlement platform, otherwise we will not be paid.</p>
+    <p>Our side: volume 75.0, amount 26.25.
+       Platform: volume nan, amount -.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00149</td>
+      <td>BET 0202AXR001</td>
+      <td>75</td>
+      <td>0.35</td>
+      <td>26.25</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><p>No line on the platform.</p>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>WRONG_ENTITY</b>
+    <span>ALP0102 · SR3 JUN 2027 · 2026-03-17</span>
+    <span class="amt">22.50</span>
+    <span>10 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> The line was sent to the wrong legal entity: the entity in client_group_code does not match participant_id.</p>
+    <p><b>Next step:</b> Do not affirm. Ask the payer to cancel the line and resubmit it under the correct legal entity.</p>
+    <p>Our side: volume 25.0, amount 22.50.
+       Platform: volume 25.0, amount 22.50.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00102</td>
+      <td>ALP 0102BMT002</td>
+      <td>25</td>
+      <td>0.9</td>
+      <td>22.5</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL4586784711</td>
+      <td>DEMOBET</td>
+      <td>25</td>
+      <td>0.9</td>
+      <td>22.5</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>VOLUME_AND_RATE_DIFF</b>
+    <span>ALP0103 · FGBL DEC 2026 · 2026-03-10</span>
+    <span class="amt">10.00</span>
+    <span>17 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> Both volume and fee rate differ from our exchange data.</p>
+    <p><b>Next step:</b> Check the trades and the give-up agreement. Resolve volume and rate before affirming.</p>
+    <p>Our side: volume 200.0, amount 80.00.
+       Platform: volume 180.0, amount 90.00.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00051</td>
+      <td>ALP 0103BMT002</td>
+      <td>200</td>
+      <td>0.4</td>
+      <td>80.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL5113386226</td>
+      <td>DEMOALP</td>
+      <td>180</td>
+      <td>0.5</td>
+      <td>90.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>RATE_DIFF</b>
+    <span>ALP0101 · SR3 MAR 2027 · 2026-03-20</span>
+    <span class="amt">10.00</span>
+    <span>7 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> Fee rate on the settlement line differs from the rate in our exchange data.</p>
+    <p><b>Next step:</b> Check the rate in the give-up agreement. If the line is wrong, ask the payer to amend it; if our rate is wrong, correct it. Do not affirm until the rates agree.</p>
+    <p>Our side: volume 200.0, amount 150.00.
+       Platform: volume 200.0, amount 160.00.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00130</td>
+      <td>ALP 0101AXR001</td>
+      <td>200</td>
+      <td>0.75</td>
+      <td>150.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL5613613759</td>
+      <td>DEMOALP</td>
+      <td>200</td>
+      <td>0.8</td>
+      <td>160.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>RATE_DIFF</b>
+    <span>BET0201 · FGBL DEC 2026 · 2026-03-23</span>
+    <span class="amt">10.00</span>
+    <span>4 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> Fee rate on the settlement line differs from the rate in our exchange data.</p>
+    <p><b>Next step:</b> Check the rate in the give-up agreement. If the line is wrong, ask the payer to amend it; if our rate is wrong, correct it. Do not affirm until the rates agree.</p>
+    <p>Our side: volume 200.0, amount 100.00.
+       Platform: volume 200.0, amount 110.00.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00140</td>
+      <td>BET 0201DLS001</td>
+      <td>200</td>
+      <td>0.5</td>
+      <td>100.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL2357806226</td>
+      <td>DEMOBET</td>
+      <td>200</td>
+      <td>0.55</td>
+      <td>110.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>NO_LINE</b>
+    <span>ALP0102 · I MAR 2027 · 2026-03-13</span>
+    <span class="amt">9.00</span>
+    <span>14 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> We have trades but no settlement line, so the fee is not claimed.</p>
+    <p><b>Next step:</b> Check whether the line exists under different details (date, client, contract). If it is missing, ask for it to be created on the settlement platform, otherwise we will not be paid.</p>
+    <p>Our side: volume 10.0, amount 9.00.
+       Platform: volume nan, amount -.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00089</td>
+      <td>ALP 0102AXR001</td>
+      <td>10</td>
+      <td>0.9</td>
+      <td>9.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><p>No line on the platform.</p>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>VOLUME_DIFF</b>
+    <span>ALP0101 · I MAR 2027 · 2026-03-19</span>
+    <span class="amt">7.50</span>
+    <span>8 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> Settlement volume differs from our booked trades.</p>
+    <p><b>Next step:</b> Compare our trades with the line. If our booking is wrong, fix it; if the line is wrong, ask the payer to correct it. Affirm only once the volumes agree.</p>
+    <p>Our side: volume 50.0, amount 37.50.
+       Platform: volume 60.0, amount 45.00.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00124</td>
+      <td>ALP 0101DLS001</td>
+      <td>50</td>
+      <td>0.75</td>
+      <td>37.5</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL9033841191</td>
+      <td>DEMOALP</td>
+      <td>60</td>
+      <td>0.75</td>
+      <td>45.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>VOLUME_DIFF</b>
+    <span>ALP0102 · SR3 DEC 2026 · 2026-03-16</span>
+    <span class="amt">5.00</span>
+    <span>11 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> Settlement volume differs from our booked trades.</p>
+    <p><b>Next step:</b> Compare our trades with the line. If our booking is wrong, fix it; if the line is wrong, ask the payer to correct it. Affirm only once the volumes agree.</p>
+    <p>Our side: volume 200.0, amount 100.00.
+       Platform: volume 210.0, amount 105.00.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00094</td>
+      <td>ALP 0102AXR001</td>
+      <td>200</td>
+      <td>0.5</td>
+      <td>100.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL8628842157</td>
+      <td>DEMOALP</td>
+      <td>210</td>
+      <td>0.5</td>
+      <td>105.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>VOLUME_DIFF</b>
+    <span>ALP0102 · I DEC 2026 · 2026-03-17</span>
+    <span class="amt">5.00</span>
+    <span>10 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> Settlement volume differs from our booked trades.</p>
+    <p><b>Next step:</b> Compare our trades with the line. If our booking is wrong, fix it; if the line is wrong, ask the payer to correct it. Affirm only once the volumes agree.</p>
+    <p>Our side: volume 100.0, amount 50.00.
+       Platform: volume 110.0, amount 55.00.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00109</td>
+      <td>ALP 0102BMT002</td>
       <td>100</td>
       <td>0.5</td>
       <td>50.0</td>
@@ -952,143 +1171,11 @@
   </thead>
   <tbody>
     <tr>
-      <td>ATL5066246266</td>
-      <td>PRSMPUK</td>
-      <td>50</td>
+      <td>STL1323639855</td>
+      <td>DEMOALP</td>
+      <td>110</td>
       <td>0.5</td>
-      <td>25.0</td>
-      <td>Neutral</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>NO_LINE</b>
-    <span>PUK0023 · FGBL DEC 2026 · 2026-10-12</span>
-    <span class="amt">20.00</span>
-    <span>18 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> We have trades but no settlement line, so the fee is not claimed.</p>
-    <p><b>Next step:</b> Check whether the line exists under different details (date, client, contract). If it is missing, ask for it to be created on the settlement platform, otherwise we will not be paid.</p>
-    <p>Our side: volume 50.0, amount 20.00.
-       Platform: volume nan, amount -.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00499</td>
-      <td>PUK 0023LNQ001</td>
-      <td>50</td>
-      <td>0.4</td>
-      <td>20.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><p>No line on the platform.</p>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>VOLUME_DIFF</b>
-    <span>PUS0031 · I DEC 2026 · 2026-10-23</span>
-    <span class="amt">18.75</span>
-    <span>7 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> Settlement volume differs from our booked trades.</p>
-    <p><b>Next step:</b> Compare our trades with the line. If our booking is wrong, fix it; if the line is wrong, ask the payer to correct it. Affirm only once the volumes agree.</p>
-    <p>Our side: volume 150.0, amount 112.50.
-       Platform: volume 125.0, amount 93.75.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00629</td>
-      <td>PUS 0031KWB002</td>
-      <td>150</td>
-      <td>0.75</td>
-      <td>112.5</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL2520691460</td>
-      <td>PRSMPUS</td>
-      <td>125</td>
-      <td>0.75</td>
-      <td>93.75</td>
-      <td>Neutral</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>NO_TRADE</b>
-    <span>PUK0057 · SR3 JUN 2027 · 2026-10-22</span>
-    <span class="amt">17.50</span>
-    <span>8 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> Settlement line has no matching trade in our exchange data.</p>
-    <p><b>Next step:</b> Check whether the trade is missing or mis-booked on our side (date, account, contract). If no trade exists, do not affirm and ask the payer to withdraw the line.</p>
-    <p>Our side: volume nan, amount -.
-       Platform: volume 50.0, amount 17.50.</p>
-    <h4>Our trades</h4><p>No trades on our side.</p>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL9741508279</td>
-      <td>PRSMPUK</td>
-      <td>50</td>
-      <td>0.35</td>
-      <td>17.5</td>
+      <td>55.0</td>
       <td>Neutral</td>
       <td>Neutral</td>
     </tr>
@@ -1099,15 +1186,15 @@
 <details class="brk">
   <summary>
     <b>RATE_DIFF</b>
-    <span>PUK0011 · I MAR 2027 · 2026-09-11</span>
-    <span class="amt">15.00</span>
-    <span>49 d</span>
+    <span>BET0201 · I DEC 2026 · 2026-03-20</span>
+    <span class="amt">5.00</span>
+    <span>7 d</span>
   </summary>
   <div class="body">
     <p><b>Why:</b> Fee rate on the settlement line differs from the rate in our exchange data.</p>
     <p><b>Next step:</b> Check the rate in the give-up agreement. If the line is wrong, ask the payer to amend it; if our rate is wrong, correct it. Do not affirm until the rates agree.</p>
-    <p>Our side: volume 150.0, amount 90.00.
-       Platform: volume 150.0, amount 75.00.</p>
+    <p>Our side: volume 100.0, amount 75.00.
+       Platform: volume 100.0, amount 80.00.</p>
     <h4>Our trades</h4><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -1120,69 +1207,11 @@
   </thead>
   <tbody>
     <tr>
-      <td>ET00136</td>
-      <td>PUK 0011TBC002</td>
-      <td>150</td>
-      <td>0.6</td>
-      <td>90.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL9596333672</td>
-      <td>PRSMPUK</td>
-      <td>150</td>
-      <td>0.5</td>
+      <td>TR00133</td>
+      <td>BET 0201AXR001</td>
+      <td>100</td>
+      <td>0.75</td>
       <td>75.0</td>
-      <td>Neutral</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>WRONG_ENTITY</b>
-    <span>PUK0057 · I JUN 2027 · 2026-09-17</span>
-    <span class="amt">15.00</span>
-    <span>43 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> The line was sent to the wrong legal entity: the entity in client_group_code does not match participant_id.</p>
-    <p><b>Next step:</b> Do not affirm. Ask the payer to cancel the line and resubmit it under the correct legal entity.</p>
-    <p>Our side: volume 25.0, amount 15.00.
-       Platform: volume 25.0, amount 15.00.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00200</td>
-      <td>PUK 0057MRX002</td>
-      <td>25</td>
-      <td>0.6</td>
-      <td>15.0</td>
     </tr>
   </tbody>
 </table>
@@ -1200,11 +1229,11 @@
   </thead>
   <tbody>
     <tr>
-      <td>ATL1978549291</td>
-      <td>PRSMPUS</td>
-      <td>25</td>
-      <td>0.6</td>
-      <td>15.0</td>
+      <td>STL7472806994</td>
+      <td>DEMOBET</td>
+      <td>100</td>
+      <td>0.8</td>
+      <td>80.0</td>
       <td>Neutral</td>
       <td>Neutral</td>
     </tr>
@@ -1214,16 +1243,16 @@
 </details>
 <details class="brk">
   <summary>
-    <b>VOLUME_DIFF</b>
-    <span>PUK0011 · SR3 DEC 2026 · 2026-10-15</span>
-    <span class="amt">15.00</span>
-    <span>15 d</span>
+    <b>AMOUNT_DIFF</b>
+    <span>ALP0101 · SR3 DEC 2026 · 2026-03-16</span>
+    <span class="amt">2.50</span>
+    <span>11 d</span>
   </summary>
   <div class="body">
-    <p><b>Why:</b> Settlement volume differs from our booked trades.</p>
-    <p><b>Next step:</b> Compare our trades with the line. If our booking is wrong, fix it; if the line is wrong, ask the payer to correct it. Affirm only once the volumes agree.</p>
-    <p>Our side: volume 250.0, amount 150.00.
-       Platform: volume 225.0, amount 135.00.</p>
+    <p><b>Why:</b> Volume and rate agree, but the fee amount differs by more than rounding.</p>
+    <p><b>Next step:</b> Recalculate the fee from volume and rate and ask the payer to correct the amount.</p>
+    <p>Our side: volume 200.0, amount 150.00.
+       Platform: volume 200.0, amount 152.50.</p>
     <h4>Our trades</h4><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -1236,10 +1265,10 @@
   </thead>
   <tbody>
     <tr>
-      <td>ET00539</td>
-      <td>PUK 0011TBC002</td>
-      <td>250</td>
-      <td>0.6</td>
+      <td>TR00098</td>
+      <td>ALP 0101BMT002</td>
+      <td>200</td>
+      <td>0.75</td>
       <td>150.0</td>
     </tr>
   </tbody>
@@ -1258,11 +1287,11 @@
   </thead>
   <tbody>
     <tr>
-      <td>ATL7102807116</td>
-      <td>PRSMPUK</td>
-      <td>225</td>
-      <td>0.6</td>
-      <td>135.0</td>
+      <td>STL2431779064</td>
+      <td>DEMOALP</td>
+      <td>200</td>
+      <td>0.75</td>
+      <td>152.5</td>
       <td>Neutral</td>
       <td>Neutral</td>
     </tr>
@@ -1272,16 +1301,197 @@
 </details>
 <details class="brk">
   <summary>
-    <b>VOLUME_DIFF</b>
-    <span>PUK0057 · I DEC 2026 · 2026-10-21</span>
-    <span class="amt">15.00</span>
+    <b>AMOUNT_DIFF</b>
+    <span>ALP0102 · SR3 MAR 2027 · 2026-03-26</span>
+    <span class="amt">2.50</span>
+    <span>1 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> Volume and rate agree, but the fee amount differs by more than rounding.</p>
+    <p><b>Next step:</b> Recalculate the fee from volume and rate and ask the payer to correct the amount.</p>
+    <p>Our side: volume 100.0, amount 90.00.
+       Platform: volume 100.0, amount 92.50.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00163</td>
+      <td>ALP 0102CVN003</td>
+      <td>100</td>
+      <td>0.9</td>
+      <td>90.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL7695519305</td>
+      <td>DEMOALP</td>
+      <td>100</td>
+      <td>0.9</td>
+      <td>92.5</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>VOLUME_AND_RATE_DIFF</b>
+    <span>ALP0101 · SR3 JUN 2027 · 2026-03-20</span>
+    <span class="amt">1.00</span>
+    <span>7 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> Both volume and fee rate differ from our exchange data.</p>
+    <p><b>Next step:</b> Check the trades and the give-up agreement. Resolve volume and rate before affirming.</p>
+    <p>Our side: volume 100.0, amount 35.00.
+       Platform: volume 80.0, amount 36.00.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00129</td>
+      <td>ALP 0101AXR001</td>
+      <td>100</td>
+      <td>0.35</td>
+      <td>35.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL5976777081</td>
+      <td>DEMOALP</td>
+      <td>80</td>
+      <td>0.45</td>
+      <td>36.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>MIXED_TRADE_RATES</b>
+    <span>BET0202 · FGBL DEC 2026 · 2026-03-05</span>
+    <span class="amt">0.00</span>
+    <span>22 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> Trades in this group have different fee rates, although volume and amount match the platform line.</p>
+    <p><b>Next step:</b> Check the rate of each trade in the group against the agreed fee schedule.</p>
+    <p>Our side: volume 200.0, amount 80.00.
+       Platform: volume 200.0, amount 80.00.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00031</td>
+      <td>BET 0202BMT002</td>
+      <td>100</td>
+      <td>0.45</td>
+      <td>45.0</td>
+    </tr>
+    <tr>
+      <td>TR00035</td>
+      <td>BET 0202CVN003</td>
+      <td>100</td>
+      <td>0.35</td>
+      <td>35.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL5485387618</td>
+      <td>DEMOBET</td>
+      <td>200</td>
+      <td>0.45</td>
+      <td>80.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>MIXED_TRADE_RATES</b>
+    <span>ALP0103 · SR3 JUN 2027 · 2026-03-18</span>
+    <span class="amt">0.00</span>
     <span>9 d</span>
   </summary>
   <div class="body">
-    <p><b>Why:</b> Settlement volume differs from our booked trades.</p>
-    <p><b>Next step:</b> Compare our trades with the line. If our booking is wrong, fix it; if the line is wrong, ask the payer to correct it. Affirm only once the volumes agree.</p>
-    <p>Our side: volume 100.0, amount 60.00.
-       Platform: volume 125.0, amount 75.00.</p>
+    <p><b>Why:</b> Trades in this group have different fee rates, although volume and amount match the platform line.</p>
+    <p><b>Next step:</b> Check the rate of each trade in the group against the agreed fee schedule.</p>
+    <p>Our side: volume 200.0, amount 90.00.
+       Platform: volume 200.0, amount 90.00.</p>
     <h4>Our trades</h4><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -1294,104 +1504,18 @@
   </thead>
   <tbody>
     <tr>
-      <td>ET00602</td>
-      <td>PUK 0057KWB002</td>
+      <td>TR00113</td>
+      <td>ALP 0103AXR001</td>
       <td>100</td>
-      <td>0.6</td>
-      <td>60.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL7357368135</td>
-      <td>PRSMPUK</td>
-      <td>125</td>
-      <td>0.6</td>
-      <td>75.0</td>
-      <td>Neutral</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>NO_LINE</b>
-    <span>PUS0042 · FGBL DEC 2026 · 2026-09-15</span>
-    <span class="amt">12.50</span>
-    <span>45 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> We have trades but no settlement line, so the fee is not claimed.</p>
-    <p><b>Next step:</b> Check whether the line exists under different details (date, client, contract). If it is missing, ask for it to be created on the settlement platform, otherwise we will not be paid.</p>
-    <p>Our side: volume 25.0, amount 12.50.
-       Platform: volume nan, amount -.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00175</td>
-      <td>PUS 0042MRX002</td>
-      <td>25</td>
       <td>0.5</td>
-      <td>12.5</td>
+      <td>50.0</td>
     </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><p>No line on the platform.</p>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>VOLUME_DIFF</b>
-    <span>PUK0057 · I JUN 2027 · 2026-10-07</span>
-    <span class="amt">8.75</span>
-    <span>23 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> Settlement volume differs from our booked trades.</p>
-    <p><b>Next step:</b> Compare our trades with the line. If our booking is wrong, fix it; if the line is wrong, ask the payer to correct it. Affirm only once the volumes agree.</p>
-    <p>Our side: volume 150.0, amount 52.50.
-       Platform: volume 125.0, amount 43.75.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
     <tr>
-      <td>ET00442</td>
-      <td>PUK 0057KWB002</td>
-      <td>150</td>
-      <td>0.35</td>
-      <td>52.5</td>
+      <td>TR00114</td>
+      <td>ALP 0103CVN003</td>
+      <td>100</td>
+      <td>0.4</td>
+      <td>40.0</td>
     </tr>
   </tbody>
 </table>
@@ -1409,202 +1533,54 @@
   </thead>
   <tbody>
     <tr>
-      <td>ATL7481737448</td>
-      <td>PRSMPUK</td>
-      <td>125</td>
-      <td>0.35</td>
-      <td>43.75</td>
-      <td>Approved</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>NO_TRADE</b>
-    <span>PUS0031 · SR3 MAR 2027 · 2026-10-01</span>
-    <span class="amt">7.50</span>
-    <span>29 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> Settlement line has no matching trade in our exchange data.</p>
-    <p><b>Next step:</b> Check whether the trade is missing or mis-booked on our side (date, account, contract). If no trade exists, do not affirm and ask the payer to withdraw the line.</p>
-    <p>Our side: volume nan, amount -.
-       Platform: volume 10.0, amount 7.50.</p>
-    <h4>Our trades</h4><p>No trades on our side.</p>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL5259141488</td>
-      <td>PRSMPUS</td>
-      <td>10</td>
-      <td>0.75</td>
-      <td>7.5</td>
-      <td>Neutral</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>WRONG_ENTITY</b>
-    <span>PUK0011 · SR3 DEC 2026 · 2026-09-15</span>
-    <span class="amt">6.00</span>
-    <span>45 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> The line was sent to the wrong legal entity: the entity in client_group_code does not match participant_id.</p>
-    <p><b>Next step:</b> Do not affirm. Ask the payer to cancel the line and resubmit it under the correct legal entity.</p>
-    <p>Our side: volume 10.0, amount 6.00.
-       Platform: volume 10.0, amount 6.00.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00173</td>
-      <td>PUK 0011TBC002</td>
-      <td>10</td>
-      <td>0.6</td>
-      <td>6.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL2567882619</td>
-      <td>PRSMPUS</td>
-      <td>10</td>
-      <td>0.6</td>
-      <td>6.0</td>
-      <td>Approved</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>REJECTED</b>
-    <span>PUK0011 · I DEC 2026 · 2026-09-30</span>
-    <span class="amt">3.00</span>
-    <span>30 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> The payer (clearing broker) rejected the line.</p>
-    <p><b>Next step:</b> Contact the clearing broker to find out why it rejected the line, fix the cause and ask them to approve again.</p>
-    <p>Our side: volume 5.0, amount 3.00.
-       Platform: volume 5.0, amount 3.00.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00350</td>
-      <td>PUK 0011MRX001</td>
-      <td>5</td>
-      <td>0.6</td>
-      <td>3.0</td>
-    </tr>
-  </tbody>
-</table>
-    <h4>Platform lines</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>reference_id</th>
-      <th>participant_id</th>
-      <th>volume</th>
-      <th>give_up_rate</th>
-      <th>give_up_amount</th>
-      <th>payer_state</th>
-      <th>receiver_state</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATL6208145958</td>
-      <td>PRSMPUK</td>
-      <td>5</td>
-      <td>0.6</td>
-      <td>3.0</td>
-      <td>Rejected</td>
-      <td>Neutral</td>
-    </tr>
-  </tbody>
-</table>
-  </div>
-</details>
-<details class="brk">
-  <summary>
-    <b>WRONG_ENTITY</b>
-    <span>PUS0042 · I MAR 2027 · 2026-10-15</span>
-    <span class="amt">2.50</span>
-    <span>15 d</span>
-  </summary>
-  <div class="body">
-    <p><b>Why:</b> The line was sent to the wrong legal entity: the entity in client_group_code does not match participant_id.</p>
-    <p><b>Next step:</b> Do not affirm. Ask the payer to cancel the line and resubmit it under the correct legal entity.</p>
-    <p>Our side: volume 5.0, amount 2.50.
-       Platform: volume 5.0, amount 2.50.</p>
-    <h4>Our trades</h4><table class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>trade_id</th>
-      <th>account</th>
-      <th>volume</th>
-      <th>fee_rate_per_lot</th>
-      <th>revenue_gross</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ET00546</td>
-      <td>PUS 0042KWB002</td>
-      <td>5</td>
+      <td>STL2480915452</td>
+      <td>DEMOALP</td>
+      <td>200</td>
       <td>0.5</td>
-      <td>2.5</td>
+      <td>90.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>MIXED_LINE_RATES</b>
+    <span>ALP0102 · I DEC 2026 · 2026-03-23</span>
+    <span class="amt">0.00</span>
+    <span>4 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> Platform lines in this group have different rates, although volume and amount match our trades.</p>
+    <p><b>Next step:</b> Ask the platform why lines in the same group carry different rates.</p>
+    <p>Our side: volume 200.0, amount 180.00.
+       Platform: volume 200.0, amount 180.00.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00142</td>
+      <td>ALP 0102BMT002</td>
+      <td>100</td>
+      <td>0.9</td>
+      <td>90.0</td>
+    </tr>
+    <tr>
+      <td>TR00144</td>
+      <td>ALP 0102CVN003</td>
+      <td>100</td>
+      <td>0.9</td>
+      <td>90.0</td>
     </tr>
   </tbody>
 </table>
@@ -1622,11 +1598,94 @@
   </thead>
   <tbody>
     <tr>
-      <td>ATL1058958948</td>
-      <td>PRSMPUK</td>
-      <td>5</td>
-      <td>0.5</td>
-      <td>2.5</td>
+      <td>STL5474951950</td>
+      <td>DEMOALP</td>
+      <td>100</td>
+      <td>0.9</td>
+      <td>90.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+    <tr>
+      <td>STL9303765140</td>
+      <td>DEMOALP</td>
+      <td>100</td>
+      <td>0.8</td>
+      <td>90.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</details>
+<details class="brk">
+  <summary>
+    <b>MIXED_LINE_RATES</b>
+    <span>ALP0102 · I DEC 2026 · 2026-03-23</span>
+    <span class="amt">0.00</span>
+    <span>4 d</span>
+  </summary>
+  <div class="body">
+    <p><b>Why:</b> Platform lines in this group have different rates, although volume and amount match our trades.</p>
+    <p><b>Next step:</b> Ask the platform why lines in the same group carry different rates.</p>
+    <p>Our side: volume 200.0, amount 180.00.
+       Platform: volume 200.0, amount 180.00.</p>
+    <h4>Our trades</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trade_id</th>
+      <th>account</th>
+      <th>volume</th>
+      <th>fee_rate_per_lot</th>
+      <th>revenue_gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TR00142</td>
+      <td>ALP 0102BMT002</td>
+      <td>100</td>
+      <td>0.9</td>
+      <td>90.0</td>
+    </tr>
+    <tr>
+      <td>TR00144</td>
+      <td>ALP 0102CVN003</td>
+      <td>100</td>
+      <td>0.9</td>
+      <td>90.0</td>
+    </tr>
+  </tbody>
+</table>
+    <h4>Platform lines</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>reference_id</th>
+      <th>participant_id</th>
+      <th>volume</th>
+      <th>give_up_rate</th>
+      <th>give_up_amount</th>
+      <th>payer_state</th>
+      <th>receiver_state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>STL5474951950</td>
+      <td>DEMOALP</td>
+      <td>100</td>
+      <td>0.9</td>
+      <td>90.0</td>
+      <td>Neutral</td>
+      <td>Neutral</td>
+    </tr>
+    <tr>
+      <td>STL9303765140</td>
+      <td>DEMOALP</td>
+      <td>100</td>
+      <td>0.8</td>
+      <td>90.0</td>
       <td>Neutral</td>
       <td>Neutral</td>
     </tr>
@@ -1635,7 +1694,7 @@
   </div>
 </details>
 <h2>Lines the engine would affirm</h2>
-<details><summary>Show 335 lines</summary><div class="body"><table class="dataframe">
+<details><summary>Show 55 lines</summary><div class="body"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>reference_id</th>
@@ -1648,2684 +1707,444 @@
   </thead>
   <tbody>
     <tr>
-      <td>ATL4617291498</td>
-      <td>2026-10-01</td>
-      <td>PUS0042</td>
-      <td>250</td>
-      <td>0.50</td>
-      <td>125.00</td>
-    </tr>
-    <tr>
-      <td>ATL8301937724</td>
-      <td>2026-10-01</td>
-      <td>PUS0042</td>
-      <td>250</td>
-      <td>0.90</td>
-      <td>225.00</td>
-    </tr>
-    <tr>
-      <td>ATL9824383743</td>
-      <td>2026-10-01</td>
-      <td>PUK0011</td>
-      <td>300</td>
-      <td>0.50</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL4978015552</td>
-      <td>2026-10-01</td>
-      <td>PUK0011</td>
-      <td>250</td>
-      <td>0.50</td>
-      <td>125.00</td>
-    </tr>
-    <tr>
-      <td>ATL5704972781</td>
-      <td>2026-10-01</td>
-      <td>PUK0011</td>
-      <td>200</td>
-      <td>0.50</td>
-      <td>100.00</td>
-    </tr>
-    <tr>
-      <td>ATL6847683130</td>
-      <td>2026-10-01</td>
-      <td>PUS0031</td>
-      <td>300</td>
-      <td>0.75</td>
-      <td>225.00</td>
-    </tr>
-    <tr>
-      <td>ATL3474856356</td>
-      <td>2026-10-01</td>
-      <td>PUK0057</td>
+      <td>STL1824656200</td>
+      <td>2026-03-02</td>
+      <td>ALP0103</td>
       <td>150</td>
-      <td>0.35</td>
-      <td>52.50</td>
-    </tr>
-    <tr>
-      <td>ATL9361230859</td>
-      <td>2026-10-01</td>
-      <td>PUK0011</td>
-      <td>50</td>
-      <td>0.50</td>
-      <td>25.00</td>
-    </tr>
-    <tr>
-      <td>ATL3556310046</td>
-      <td>2026-10-01</td>
-      <td>PUS0031</td>
-      <td>5</td>
-      <td>0.35</td>
-      <td>1.75</td>
-    </tr>
-    <tr>
-      <td>ATL7762487885</td>
-      <td>2026-10-01</td>
-      <td>PUS0031</td>
-      <td>200</td>
-      <td>0.75</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL5727434780</td>
-      <td>2026-10-01</td>
-      <td>PUK0023</td>
-      <td>180</td>
       <td>0.40</td>
-      <td>72.00</td>
+      <td>60.01</td>
     </tr>
     <tr>
-      <td>ATL1337123233</td>
-      <td>2026-10-01</td>
-      <td>PUK0023</td>
-      <td>25</td>
-      <td>0.75</td>
-      <td>18.75</td>
-    </tr>
-    <tr>
-      <td>ATL5715286114</td>
-      <td>2026-10-01</td>
-      <td>PUK0023</td>
-      <td>5</td>
-      <td>0.40</td>
-      <td>2.00</td>
-    </tr>
-    <tr>
-      <td>ATL6361458453</td>
-      <td>2026-10-01</td>
-      <td>PUK0023</td>
-      <td>120</td>
-      <td>0.40</td>
-      <td>48.00</td>
-    </tr>
-    <tr>
-      <td>ATL4585930318</td>
-      <td>2026-10-01</td>
-      <td>PUS0042</td>
-      <td>250</td>
-      <td>0.50</td>
-      <td>125.00</td>
-    </tr>
-    <tr>
-      <td>ATL4993737575</td>
-      <td>2026-10-01</td>
-      <td>PUS0042</td>
-      <td>25</td>
-      <td>0.90</td>
-      <td>22.50</td>
-    </tr>
-    <tr>
-      <td>ATL2561710926</td>
-      <td>2026-10-01</td>
-      <td>PUS0031</td>
-      <td>60</td>
-      <td>0.75</td>
-      <td>45.00</td>
-    </tr>
-    <tr>
-      <td>ATL5381063680</td>
-      <td>2026-10-01</td>
-      <td>PUS0042</td>
+      <td>STL5703357871</td>
+      <td>2026-03-02</td>
+      <td>BET0201</td>
       <td>300</td>
-      <td>0.50</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL5221824837</td>
-      <td>2026-10-01</td>
-      <td>PUS0042</td>
-      <td>75</td>
-      <td>0.50</td>
-      <td>37.50</td>
-    </tr>
-    <tr>
-      <td>ATL2632948347</td>
-      <td>2026-10-01</td>
-      <td>PUS0031</td>
-      <td>5</td>
       <td>0.75</td>
-      <td>3.75</td>
+      <td>225.00</td>
     </tr>
     <tr>
-      <td>ATL9124707556</td>
-      <td>2026-10-02</td>
-      <td>PUS0042</td>
+      <td>STL5789617427</td>
+      <td>2026-03-02</td>
+      <td>BET0202</td>
+      <td>300</td>
+      <td>0.35</td>
+      <td>105.00</td>
+    </tr>
+    <tr>
+      <td>STL1111088881</td>
+      <td>2026-03-03</td>
+      <td>BET0201</td>
+      <td>85</td>
+      <td>0.50</td>
+      <td>42.50</td>
+    </tr>
+    <tr>
+      <td>STL2905584866</td>
+      <td>2026-03-03</td>
+      <td>BET0202</td>
       <td>250</td>
-      <td>0.50</td>
-      <td>125.00</td>
-    </tr>
-    <tr>
-      <td>ATL5442010261</td>
-      <td>2026-10-02</td>
-      <td>PUK0023</td>
-      <td>50</td>
-      <td>0.75</td>
-      <td>37.50</td>
-    </tr>
-    <tr>
-      <td>ATL9423407522</td>
-      <td>2026-10-02</td>
-      <td>PUK0023</td>
-      <td>500</td>
-      <td>0.40</td>
-      <td>200.00</td>
-    </tr>
-    <tr>
-      <td>ATL1637287929</td>
-      <td>2026-10-02</td>
-      <td>PUK0057</td>
-      <td>100</td>
-      <td>0.60</td>
-      <td>60.00</td>
-    </tr>
-    <tr>
-      <td>ATL2069556185</td>
-      <td>2026-10-02</td>
-      <td>PUS0042</td>
-      <td>20</td>
-      <td>0.50</td>
-      <td>10.00</td>
-    </tr>
-    <tr>
-      <td>ATL2688541648</td>
-      <td>2026-10-02</td>
-      <td>PUK0023</td>
-      <td>20</td>
-      <td>0.40</td>
-      <td>7.99</td>
-    </tr>
-    <tr>
-      <td>ATL7606649615</td>
-      <td>2026-10-02</td>
-      <td>PUK0011</td>
-      <td>50</td>
-      <td>0.60</td>
-      <td>30.00</td>
-    </tr>
-    <tr>
-      <td>ATL4395281511</td>
-      <td>2026-10-02</td>
-      <td>PUS0042</td>
-      <td>100</td>
-      <td>0.50</td>
-      <td>50.00</td>
-    </tr>
-    <tr>
-      <td>ATL7276058740</td>
-      <td>2026-10-02</td>
-      <td>PUK0011</td>
-      <td>50</td>
-      <td>0.60</td>
-      <td>30.00</td>
-    </tr>
-    <tr>
-      <td>ATL4506920480</td>
-      <td>2026-10-02</td>
-      <td>PUS0031</td>
-      <td>25</td>
       <td>0.35</td>
-      <td>8.75</td>
+      <td>87.50</td>
     </tr>
     <tr>
-      <td>ATL1789070499</td>
-      <td>2026-10-02</td>
-      <td>PUS0031</td>
-      <td>25</td>
-      <td>0.35</td>
-      <td>8.75</td>
-    </tr>
-    <tr>
-      <td>ATL6151886038</td>
-      <td>2026-10-02</td>
-      <td>PUK0057</td>
-      <td>10</td>
-      <td>0.35</td>
-      <td>3.50</td>
-    </tr>
-    <tr>
-      <td>ATL5754169309</td>
-      <td>2026-10-02</td>
-      <td>PUS0042</td>
-      <td>135</td>
-      <td>0.90</td>
-      <td>121.50</td>
-    </tr>
-    <tr>
-      <td>ATL5009349956</td>
-      <td>2026-10-02</td>
-      <td>PUK0023</td>
-      <td>100</td>
-      <td>0.75</td>
-      <td>75.00</td>
-    </tr>
-    <tr>
-      <td>ATL8049556401</td>
-      <td>2026-10-02</td>
-      <td>PUS0031</td>
-      <td>5</td>
-      <td>0.35</td>
-      <td>1.75</td>
-    </tr>
-    <tr>
-      <td>ATL8513822977</td>
-      <td>2026-10-02</td>
-      <td>PUK0011</td>
-      <td>20</td>
-      <td>0.50</td>
-      <td>10.00</td>
-    </tr>
-    <tr>
-      <td>ATL5830381311</td>
-      <td>2026-10-02</td>
-      <td>PUS0042</td>
+      <td>STL2953462417</td>
+      <td>2026-03-03</td>
+      <td>ALP0102</td>
       <td>10</td>
       <td>0.90</td>
       <td>9.00</td>
     </tr>
     <tr>
-      <td>ATL6956061961</td>
-      <td>2026-10-02</td>
-      <td>PUK0023</td>
-      <td>10</td>
+      <td>STL3698305085</td>
+      <td>2026-03-03</td>
+      <td>BET0201</td>
+      <td>50</td>
       <td>0.75</td>
-      <td>7.50</td>
+      <td>37.50</td>
     </tr>
     <tr>
-      <td>ATL1831018439</td>
-      <td>2026-10-02</td>
-      <td>PUK0011</td>
-      <td>200</td>
+      <td>STL5201928545</td>
+      <td>2026-03-03</td>
+      <td>ALP0101</td>
+      <td>250</td>
+      <td>0.35</td>
+      <td>87.50</td>
+    </tr>
+    <tr>
+      <td>STL8875651818</td>
+      <td>2026-03-03</td>
+      <td>BET0202</td>
+      <td>150</td>
       <td>0.60</td>
-      <td>120.00</td>
+      <td>90.00</td>
     </tr>
     <tr>
-      <td>ATL9877892801</td>
-      <td>2026-10-05</td>
-      <td>PUS0042</td>
-      <td>75</td>
-      <td>0.90</td>
-      <td>67.50</td>
-    </tr>
-    <tr>
-      <td>ATL5552720400</td>
-      <td>2026-10-05</td>
-      <td>PUK0023</td>
-      <td>5</td>
-      <td>0.75</td>
-      <td>3.75</td>
-    </tr>
-    <tr>
-      <td>ATL6227370597</td>
-      <td>2026-10-05</td>
-      <td>PUK0057</td>
-      <td>75</td>
-      <td>0.60</td>
-      <td>45.00</td>
-    </tr>
-    <tr>
-      <td>ATL9459952437</td>
-      <td>2026-10-05</td>
-      <td>PUK0023</td>
-      <td>500</td>
-      <td>0.40</td>
-      <td>200.00</td>
-    </tr>
-    <tr>
-      <td>ATL7114820013</td>
-      <td>2026-10-05</td>
-      <td>PUS0031</td>
-      <td>25</td>
-      <td>0.75</td>
-      <td>18.75</td>
-    </tr>
-    <tr>
-      <td>ATL2528660951</td>
-      <td>2026-10-05</td>
-      <td>PUS0042</td>
-      <td>300</td>
-      <td>0.50</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL6583192341</td>
-      <td>2026-10-05</td>
-      <td>PUK0023</td>
-      <td>300</td>
-      <td>0.40</td>
-      <td>120.00</td>
-    </tr>
-    <tr>
-      <td>ATL3258507918</td>
-      <td>2026-10-05</td>
-      <td>PUS0031</td>
-      <td>100</td>
-      <td>0.75</td>
-      <td>75.00</td>
-    </tr>
-    <tr>
-      <td>ATL5368350091</td>
-      <td>2026-10-05</td>
-      <td>PUK0011</td>
-      <td>100</td>
-      <td>0.60</td>
-      <td>60.00</td>
-    </tr>
-    <tr>
-      <td>ATL3417896940</td>
-      <td>2026-10-05</td>
-      <td>PUK0011</td>
+      <td>STL2510308881</td>
+      <td>2026-03-04</td>
+      <td>ALP0102</td>
       <td>100</td>
       <td>0.50</td>
       <td>50.00</td>
     </tr>
     <tr>
-      <td>ATL8548122686</td>
-      <td>2026-10-05</td>
-      <td>PUS0042</td>
-      <td>120</td>
-      <td>0.90</td>
-      <td>108.00</td>
-    </tr>
-    <tr>
-      <td>ATL1110372497</td>
-      <td>2026-10-05</td>
-      <td>PUK0023</td>
-      <td>55</td>
-      <td>0.40</td>
-      <td>22.00</td>
-    </tr>
-    <tr>
-      <td>ATL5948542521</td>
-      <td>2026-10-06</td>
-      <td>PUS0031</td>
-      <td>150</td>
-      <td>0.35</td>
-      <td>52.50</td>
-    </tr>
-    <tr>
-      <td>ATL8088293876</td>
-      <td>2026-10-06</td>
-      <td>PUK0011</td>
-      <td>100</td>
+      <td>STL1521521078</td>
+      <td>2026-03-05</td>
+      <td>BET0202</td>
+      <td>50</td>
       <td>0.60</td>
-      <td>60.00</td>
+      <td>30.00</td>
     </tr>
     <tr>
-      <td>ATL9332676706</td>
-      <td>2026-10-06</td>
-      <td>PUK0057</td>
-      <td>150</td>
-      <td>0.35</td>
-      <td>52.50</td>
-    </tr>
-    <tr>
-      <td>ATL1767650002</td>
-      <td>2026-10-06</td>
-      <td>PUK0011</td>
-      <td>10</td>
-      <td>0.60</td>
-      <td>6.00</td>
-    </tr>
-    <tr>
-      <td>ATL4120533404</td>
-      <td>2026-10-06</td>
-      <td>PUK0057</td>
-      <td>500</td>
-      <td>0.60</td>
-      <td>300.00</td>
-    </tr>
-    <tr>
-      <td>ATL8309685507</td>
-      <td>2026-10-06</td>
-      <td>PUS0031</td>
-      <td>300</td>
-      <td>0.35</td>
-      <td>105.00</td>
-    </tr>
-    <tr>
-      <td>ATL8629001179</td>
-      <td>2026-10-06</td>
-      <td>PUS0042</td>
-      <td>150</td>
-      <td>0.50</td>
-      <td>75.00</td>
-    </tr>
-    <tr>
-      <td>ATL6793963864</td>
-      <td>2026-10-06</td>
-      <td>PUK0011</td>
-      <td>300</td>
-      <td>0.60</td>
-      <td>180.00</td>
-    </tr>
-    <tr>
-      <td>ATL7454680894</td>
-      <td>2026-10-06</td>
-      <td>PUK0023</td>
-      <td>20</td>
-      <td>0.40</td>
-      <td>8.00</td>
-    </tr>
-    <tr>
-      <td>ATL8424415275</td>
-      <td>2026-10-06</td>
-      <td>PUS0031</td>
-      <td>500</td>
-      <td>0.35</td>
-      <td>175.00</td>
-    </tr>
-    <tr>
-      <td>ATL4171498440</td>
-      <td>2026-10-06</td>
-      <td>PUK0023</td>
-      <td>125</td>
+      <td>STL4086124402</td>
+      <td>2026-03-05</td>
+      <td>ALP0101</td>
+      <td>35</td>
       <td>0.75</td>
-      <td>93.75</td>
+      <td>26.25</td>
     </tr>
     <tr>
-      <td>ATL1332237151</td>
-      <td>2026-10-06</td>
-      <td>PUK0023</td>
-      <td>25</td>
-      <td>0.75</td>
-      <td>18.75</td>
+      <td>STL5010075517</td>
+      <td>2026-03-05</td>
+      <td>ALP0101</td>
+      <td>50</td>
+      <td>0.35</td>
+      <td>17.50</td>
     </tr>
     <tr>
-      <td>ATL1552456944</td>
-      <td>2026-10-06</td>
-      <td>PUK0023</td>
-      <td>300</td>
-      <td>0.75</td>
-      <td>225.00</td>
+      <td>STL2178884276</td>
+      <td>2026-03-06</td>
+      <td>ALP0101</td>
+      <td>75</td>
+      <td>0.35</td>
+      <td>26.25</td>
     </tr>
     <tr>
-      <td>ATL8248590026</td>
-      <td>2026-10-06</td>
-      <td>PUK0023</td>
+      <td>STL3653594796</td>
+      <td>2026-03-06</td>
+      <td>BET0201</td>
       <td>150</td>
       <td>0.75</td>
       <td>112.50</td>
     </tr>
     <tr>
-      <td>ATL5163736107</td>
-      <td>2026-10-07</td>
-      <td>PUS0042</td>
+      <td>STL7116096874</td>
+      <td>2026-03-06</td>
+      <td>ALP0102</td>
       <td>50</td>
       <td>0.50</td>
       <td>25.00</td>
     </tr>
     <tr>
-      <td>ATL6770758065</td>
-      <td>2026-10-07</td>
-      <td>PUK0011</td>
-      <td>20</td>
-      <td>0.50</td>
-      <td>10.00</td>
-    </tr>
-    <tr>
-      <td>ATL6742963759</td>
-      <td>2026-10-07</td>
-      <td>PUS0031</td>
-      <td>5</td>
-      <td>0.75</td>
-      <td>3.75</td>
-    </tr>
-    <tr>
-      <td>ATL3797677189</td>
-      <td>2026-10-07</td>
-      <td>PUS0042</td>
-      <td>150</td>
-      <td>0.90</td>
-      <td>135.00</td>
-    </tr>
-    <tr>
-      <td>ATL1906729227</td>
-      <td>2026-10-07</td>
-      <td>PUK0011</td>
-      <td>150</td>
-      <td>0.50</td>
-      <td>75.00</td>
-    </tr>
-    <tr>
-      <td>ATL7951269940</td>
-      <td>2026-10-07</td>
-      <td>PUK0011</td>
-      <td>25</td>
+      <td>STL7625389037</td>
+      <td>2026-03-06</td>
+      <td>ALP0103</td>
+      <td>250</td>
       <td>0.60</td>
+      <td>150.00</td>
+    </tr>
+    <tr>
+      <td>STL9983668939</td>
+      <td>2026-03-06</td>
+      <td>ALP0102</td>
+      <td>500</td>
+      <td>0.50</td>
+      <td>250.00</td>
+    </tr>
+    <tr>
+      <td>STL4048494026</td>
+      <td>2026-03-09</td>
+      <td>BET0201</td>
+      <td>20</td>
+      <td>0.75</td>
       <td>15.00</td>
     </tr>
     <tr>
-      <td>ATL5254608187</td>
-      <td>2026-10-07</td>
-      <td>PUK0057</td>
-      <td>200</td>
-      <td>0.60</td>
-      <td>120.00</td>
-    </tr>
-    <tr>
-      <td>ATL2576648149</td>
-      <td>2026-10-07</td>
-      <td>PUS0031</td>
-      <td>25</td>
-      <td>0.75</td>
-      <td>18.75</td>
-    </tr>
-    <tr>
-      <td>ATL2630010731</td>
-      <td>2026-10-07</td>
-      <td>PUK0057</td>
-      <td>300</td>
-      <td>0.35</td>
-      <td>105.00</td>
-    </tr>
-    <tr>
-      <td>ATL6235547259</td>
-      <td>2026-10-07</td>
-      <td>PUS0042</td>
+      <td>STL6313758032</td>
+      <td>2026-03-09</td>
+      <td>BET0201</td>
       <td>500</td>
-      <td>0.90</td>
-      <td>450.00</td>
-    </tr>
-    <tr>
-      <td>ATL1911710989</td>
-      <td>2026-10-07</td>
-      <td>PUS0031</td>
-      <td>10</td>
-      <td>0.75</td>
-      <td>7.50</td>
-    </tr>
-    <tr>
-      <td>ATL7960795778</td>
-      <td>2026-10-07</td>
-      <td>PUK0011</td>
-      <td>300</td>
-      <td>0.60</td>
-      <td>180.00</td>
-    </tr>
-    <tr>
-      <td>ATL7494249341</td>
-      <td>2026-10-08</td>
-      <td>PUS0042</td>
-      <td>5</td>
-      <td>0.90</td>
-      <td>4.50</td>
-    </tr>
-    <tr>
-      <td>ATL4116756171</td>
-      <td>2026-10-08</td>
-      <td>PUK0057</td>
-      <td>250</td>
-      <td>0.60</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL8054243108</td>
-      <td>2026-10-08</td>
-      <td>PUS0042</td>
-      <td>50</td>
-      <td>0.90</td>
-      <td>45.00</td>
-    </tr>
-    <tr>
-      <td>ATL9315955064</td>
-      <td>2026-10-08</td>
-      <td>PUS0031</td>
-      <td>300</td>
-      <td>0.35</td>
-      <td>105.00</td>
-    </tr>
-    <tr>
-      <td>ATL7580786753</td>
-      <td>2026-10-08</td>
-      <td>PUS0042</td>
-      <td>100</td>
       <td>0.50</td>
-      <td>50.00</td>
+      <td>250.00</td>
     </tr>
     <tr>
-      <td>ATL1417811407</td>
-      <td>2026-10-08</td>
-      <td>PUK0057</td>
-      <td>50</td>
-      <td>0.60</td>
-      <td>30.00</td>
-    </tr>
-    <tr>
-      <td>ATL1227325377</td>
-      <td>2026-10-08</td>
-      <td>PUK0057</td>
-      <td>120</td>
-      <td>0.35</td>
-      <td>42.00</td>
-    </tr>
-    <tr>
-      <td>ATL4959854783</td>
-      <td>2026-10-08</td>
-      <td>PUK0057</td>
-      <td>10</td>
-      <td>0.60</td>
-      <td>6.00</td>
-    </tr>
-    <tr>
-      <td>ATL1690852821</td>
-      <td>2026-10-08</td>
-      <td>PUK0011</td>
-      <td>150</td>
-      <td>0.60</td>
-      <td>90.00</td>
-    </tr>
-    <tr>
-      <td>ATL1636041141</td>
-      <td>2026-10-08</td>
-      <td>PUK0023</td>
-      <td>100</td>
-      <td>0.40</td>
-      <td>40.00</td>
-    </tr>
-    <tr>
-      <td>ATL1008434993</td>
-      <td>2026-10-08</td>
-      <td>PUK0057</td>
-      <td>100</td>
-      <td>0.35</td>
-      <td>35.00</td>
-    </tr>
-    <tr>
-      <td>ATL7900786923</td>
-      <td>2026-10-08</td>
-      <td>PUK0011</td>
-      <td>20</td>
-      <td>0.60</td>
-      <td>12.00</td>
-    </tr>
-    <tr>
-      <td>ATL3493281317</td>
-      <td>2026-10-08</td>
-      <td>PUK0057</td>
-      <td>75</td>
-      <td>0.60</td>
-      <td>45.00</td>
-    </tr>
-    <tr>
-      <td>ATL3634921341</td>
-      <td>2026-10-08</td>
-      <td>PUK0057</td>
-      <td>80</td>
-      <td>0.35</td>
-      <td>28.00</td>
-    </tr>
-    <tr>
-      <td>ATL2141932111</td>
-      <td>2026-10-08</td>
-      <td>PUK0011</td>
-      <td>100</td>
+      <td>STL7415801613</td>
+      <td>2026-03-09</td>
+      <td>BET0201</td>
+      <td>325</td>
       <td>0.50</td>
-      <td>50.00</td>
+      <td>162.50</td>
     </tr>
     <tr>
-      <td>ATL7001315069</td>
-      <td>2026-10-08</td>
-      <td>PUK0011</td>
-      <td>200</td>
-      <td>0.50</td>
-      <td>100.00</td>
-    </tr>
-    <tr>
-      <td>ATL7564144925</td>
-      <td>2026-10-08</td>
-      <td>PUK0057</td>
-      <td>150</td>
-      <td>0.60</td>
-      <td>90.00</td>
-    </tr>
-    <tr>
-      <td>ATL3168036252</td>
-      <td>2026-10-09</td>
-      <td>PUS0042</td>
-      <td>75</td>
-      <td>0.50</td>
-      <td>37.50</td>
-    </tr>
-    <tr>
-      <td>ATL7281501438</td>
-      <td>2026-10-09</td>
-      <td>PUK0023</td>
-      <td>25</td>
-      <td>0.75</td>
-      <td>18.75</td>
-    </tr>
-    <tr>
-      <td>ATL7562461741</td>
-      <td>2026-10-09</td>
-      <td>PUK0023</td>
-      <td>200</td>
-      <td>0.40</td>
-      <td>80.00</td>
-    </tr>
-    <tr>
-      <td>ATL2480231741</td>
-      <td>2026-10-09</td>
-      <td>PUS0042</td>
-      <td>25</td>
-      <td>0.50</td>
-      <td>12.50</td>
-    </tr>
-    <tr>
-      <td>ATL9413987893</td>
-      <td>2026-10-09</td>
-      <td>PUK0057</td>
-      <td>250</td>
-      <td>0.60</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL4095127730</td>
-      <td>2026-10-09</td>
-      <td>PUK0023</td>
-      <td>500</td>
-      <td>0.75</td>
-      <td>375.00</td>
-    </tr>
-    <tr>
-      <td>ATL7297517576</td>
-      <td>2026-10-09</td>
-      <td>PUK0011</td>
-      <td>100</td>
-      <td>0.50</td>
-      <td>50.00</td>
-    </tr>
-    <tr>
-      <td>ATL2657089262</td>
-      <td>2026-10-09</td>
-      <td>PUK0011</td>
-      <td>300</td>
-      <td>0.50</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL3202722871</td>
-      <td>2026-10-09</td>
-      <td>PUK0023</td>
-      <td>10</td>
-      <td>0.40</td>
-      <td>4.00</td>
-    </tr>
-    <tr>
-      <td>ATL1984896645</td>
-      <td>2026-10-09</td>
-      <td>PUS0042</td>
-      <td>5</td>
-      <td>0.50</td>
-      <td>2.50</td>
-    </tr>
-    <tr>
-      <td>ATL1865552998</td>
-      <td>2026-10-09</td>
-      <td>PUS0031</td>
-      <td>25</td>
-      <td>0.75</td>
-      <td>18.75</td>
-    </tr>
-    <tr>
-      <td>ATL2298968589</td>
-      <td>2026-10-09</td>
-      <td>PUK0011</td>
-      <td>400</td>
-      <td>0.50</td>
-      <td>200.00</td>
-    </tr>
-    <tr>
-      <td>ATL7714650411</td>
-      <td>2026-10-09</td>
-      <td>PUS0031</td>
-      <td>250</td>
-      <td>0.75</td>
-      <td>187.50</td>
-    </tr>
-    <tr>
-      <td>ATL9024526869</td>
-      <td>2026-10-09</td>
-      <td>PUK0023</td>
-      <td>10</td>
-      <td>0.75</td>
-      <td>7.50</td>
-    </tr>
-    <tr>
-      <td>ATL7315938056</td>
-      <td>2026-10-09</td>
-      <td>PUK0023</td>
-      <td>10</td>
-      <td>0.75</td>
-      <td>7.50</td>
-    </tr>
-    <tr>
-      <td>ATL3334647986</td>
-      <td>2026-10-12</td>
-      <td>PUS0031</td>
-      <td>150</td>
-      <td>0.35</td>
-      <td>52.50</td>
-    </tr>
-    <tr>
-      <td>ATL7644168141</td>
-      <td>2026-10-12</td>
-      <td>PUK0057</td>
-      <td>10</td>
-      <td>0.60</td>
-      <td>6.00</td>
-    </tr>
-    <tr>
-      <td>ATL8696828421</td>
-      <td>2026-10-12</td>
-      <td>PUK0011</td>
-      <td>150</td>
-      <td>0.60</td>
-      <td>90.00</td>
-    </tr>
-    <tr>
-      <td>ATL3511135185</td>
-      <td>2026-10-12</td>
-      <td>PUK0023</td>
-      <td>200</td>
-      <td>0.75</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL1747773660</td>
-      <td>2026-10-12</td>
-      <td>PUK0011</td>
-      <td>300</td>
-      <td>0.50</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL1793524809</td>
-      <td>2026-10-12</td>
-      <td>PUK0023</td>
-      <td>75</td>
-      <td>0.75</td>
-      <td>56.25</td>
-    </tr>
-    <tr>
-      <td>ATL1510495226</td>
-      <td>2026-10-12</td>
-      <td>PUK0011</td>
-      <td>110</td>
-      <td>0.60</td>
-      <td>66.00</td>
-    </tr>
-    <tr>
-      <td>ATL2932078867</td>
-      <td>2026-10-12</td>
-      <td>PUK0057</td>
-      <td>10</td>
-      <td>0.60</td>
-      <td>6.00</td>
-    </tr>
-    <tr>
-      <td>ATL3631508770</td>
-      <td>2026-10-12</td>
-      <td>PUS0042</td>
-      <td>300</td>
-      <td>0.90</td>
-      <td>270.00</td>
-    </tr>
-    <tr>
-      <td>ATL3751265327</td>
-      <td>2026-10-12</td>
-      <td>PUK0023</td>
-      <td>25</td>
-      <td>0.40</td>
-      <td>10.00</td>
-    </tr>
-    <tr>
-      <td>ATL7320362711</td>
-      <td>2026-10-12</td>
-      <td>PUK0011</td>
-      <td>160</td>
-      <td>0.60</td>
-      <td>96.00</td>
-    </tr>
-    <tr>
-      <td>ATL6983657510</td>
-      <td>2026-10-12</td>
-      <td>PUS0031</td>
-      <td>500</td>
-      <td>0.75</td>
-      <td>375.00</td>
-    </tr>
-    <tr>
-      <td>ATL7524919580</td>
-      <td>2026-10-12</td>
-      <td>PUS0031</td>
-      <td>75</td>
-      <td>0.35</td>
-      <td>26.25</td>
-    </tr>
-    <tr>
-      <td>ATL7975056308</td>
-      <td>2026-10-12</td>
-      <td>PUS0031</td>
-      <td>250</td>
-      <td>0.75</td>
-      <td>187.50</td>
-    </tr>
-    <tr>
-      <td>ATL4563339735</td>
-      <td>2026-10-12</td>
-      <td>PUS0031</td>
+      <td>STL8739238825</td>
+      <td>2026-03-09</td>
+      <td>BET0201</td>
       <td>300</td>
       <td>0.75</td>
       <td>225.00</td>
     </tr>
     <tr>
-      <td>ATL7149182654</td>
-      <td>2026-10-12</td>
-      <td>PUS0031</td>
-      <td>20</td>
-      <td>0.75</td>
-      <td>15.00</td>
-    </tr>
-    <tr>
-      <td>ATL1191566391</td>
-      <td>2026-10-12</td>
-      <td>PUK0057</td>
-      <td>75</td>
-      <td>0.35</td>
-      <td>26.25</td>
-    </tr>
-    <tr>
-      <td>ATL1334616736</td>
-      <td>2026-10-12</td>
-      <td>PUK0011</td>
-      <td>200</td>
-      <td>0.50</td>
-      <td>100.00</td>
-    </tr>
-    <tr>
-      <td>ATL2901307663</td>
-      <td>2026-10-12</td>
-      <td>PUS0042</td>
-      <td>100</td>
-      <td>0.90</td>
-      <td>90.00</td>
-    </tr>
-    <tr>
-      <td>ATL3036398676</td>
-      <td>2026-10-13</td>
-      <td>PUS0042</td>
-      <td>500</td>
-      <td>0.50</td>
-      <td>250.00</td>
-    </tr>
-    <tr>
-      <td>ATL6164213569</td>
-      <td>2026-10-13</td>
-      <td>PUS0042</td>
-      <td>130</td>
-      <td>0.90</td>
-      <td>117.00</td>
-    </tr>
-    <tr>
-      <td>ATL1043973983</td>
-      <td>2026-10-13</td>
-      <td>PUS0031</td>
-      <td>75</td>
-      <td>0.75</td>
-      <td>56.25</td>
-    </tr>
-    <tr>
-      <td>ATL7780036836</td>
-      <td>2026-10-13</td>
-      <td>PUK0023</td>
-      <td>50</td>
-      <td>0.40</td>
-      <td>20.00</td>
-    </tr>
-    <tr>
-      <td>ATL9165048634</td>
-      <td>2026-10-13</td>
-      <td>PUK0057</td>
-      <td>10</td>
-      <td>0.60</td>
-      <td>6.00</td>
-    </tr>
-    <tr>
-      <td>ATL6719728928</td>
-      <td>2026-10-13</td>
-      <td>PUK0057</td>
-      <td>75</td>
-      <td>0.60</td>
-      <td>45.00</td>
-    </tr>
-    <tr>
-      <td>ATL5095966192</td>
-      <td>2026-10-13</td>
-      <td>PUS0042</td>
-      <td>100</td>
-      <td>0.50</td>
-      <td>50.00</td>
-    </tr>
-    <tr>
-      <td>ATL8304035783</td>
-      <td>2026-10-13</td>
-      <td>PUK0011</td>
-      <td>100</td>
-      <td>0.50</td>
-      <td>50.00</td>
-    </tr>
-    <tr>
-      <td>ATL7799586773</td>
-      <td>2026-10-13</td>
-      <td>PUS0031</td>
-      <td>150</td>
-      <td>0.35</td>
-      <td>52.50</td>
-    </tr>
-    <tr>
-      <td>ATL2054160328</td>
-      <td>2026-10-13</td>
-      <td>PUK0057</td>
-      <td>75</td>
-      <td>0.60</td>
-      <td>45.00</td>
-    </tr>
-    <tr>
-      <td>ATL8207586356</td>
-      <td>2026-10-13</td>
-      <td>PUS0042</td>
-      <td>120</td>
-      <td>0.90</td>
-      <td>108.00</td>
-    </tr>
-    <tr>
-      <td>ATL9326697908</td>
-      <td>2026-10-13</td>
-      <td>PUK0011</td>
-      <td>75</td>
-      <td>0.60</td>
-      <td>45.00</td>
-    </tr>
-    <tr>
-      <td>ATL5427802081</td>
-      <td>2026-10-13</td>
-      <td>PUK0057</td>
-      <td>200</td>
-      <td>0.60</td>
-      <td>120.00</td>
-    </tr>
-    <tr>
-      <td>ATL8761767126</td>
-      <td>2026-10-13</td>
-      <td>PUS0042</td>
-      <td>80</td>
-      <td>0.90</td>
-      <td>72.00</td>
-    </tr>
-    <tr>
-      <td>ATL8861115842</td>
-      <td>2026-10-14</td>
-      <td>PUK0057</td>
-      <td>100</td>
-      <td>0.60</td>
-      <td>60.00</td>
-    </tr>
-    <tr>
-      <td>ATL6348472343</td>
-      <td>2026-10-14</td>
-      <td>PUS0031</td>
-      <td>500</td>
-      <td>0.35</td>
-      <td>175.00</td>
-    </tr>
-    <tr>
-      <td>ATL2363831987</td>
-      <td>2026-10-14</td>
-      <td>PUS0031</td>
-      <td>250</td>
-      <td>0.35</td>
-      <td>87.50</td>
-    </tr>
-    <tr>
-      <td>ATL8290754389</td>
-      <td>2026-10-14</td>
-      <td>PUK0011</td>
+      <td>STL9861449701</td>
+      <td>2026-03-10</td>
+      <td>BET0201</td>
       <td>250</td>
       <td>0.50</td>
       <td>125.00</td>
     </tr>
     <tr>
-      <td>ATL5466284209</td>
-      <td>2026-10-14</td>
-      <td>PUK0057</td>
+      <td>STL2893321208</td>
+      <td>2026-03-11</td>
+      <td>ALP0101</td>
+      <td>125</td>
+      <td>0.35</td>
+      <td>43.75</td>
+    </tr>
+    <tr>
+      <td>STL5492496998</td>
+      <td>2026-03-11</td>
+      <td>BET0201</td>
       <td>250</td>
-      <td>0.35</td>
-      <td>87.49</td>
-    </tr>
-    <tr>
-      <td>ATL4460017370</td>
-      <td>2026-10-14</td>
-      <td>PUS0031</td>
-      <td>500</td>
-      <td>0.35</td>
-      <td>175.00</td>
-    </tr>
-    <tr>
-      <td>ATL7175439664</td>
-      <td>2026-10-14</td>
-      <td>PUS0031</td>
-      <td>75</td>
-      <td>0.75</td>
-      <td>56.25</td>
-    </tr>
-    <tr>
-      <td>ATL2445664986</td>
-      <td>2026-10-14</td>
-      <td>PUK0057</td>
-      <td>120</td>
-      <td>0.60</td>
-      <td>72.00</td>
-    </tr>
-    <tr>
-      <td>ATL5010373091</td>
-      <td>2026-10-14</td>
-      <td>PUK0011</td>
-      <td>100</td>
-      <td>0.60</td>
-      <td>60.00</td>
-    </tr>
-    <tr>
-      <td>ATL4956615873</td>
-      <td>2026-10-14</td>
-      <td>PUK0023</td>
-      <td>25</td>
-      <td>0.75</td>
-      <td>18.75</td>
-    </tr>
-    <tr>
-      <td>ATL7515475902</td>
-      <td>2026-10-14</td>
-      <td>PUS0042</td>
-      <td>75</td>
       <td>0.50</td>
-      <td>37.50</td>
+      <td>125.00</td>
     </tr>
     <tr>
-      <td>ATL7056710332</td>
-      <td>2026-10-14</td>
-      <td>PUK0057</td>
-      <td>55</td>
-      <td>0.60</td>
-      <td>33.00</td>
-    </tr>
-    <tr>
-      <td>ATL3578197641</td>
-      <td>2026-10-15</td>
-      <td>PUK0057</td>
-      <td>10</td>
-      <td>0.60</td>
-      <td>6.00</td>
-    </tr>
-    <tr>
-      <td>ATL6116728497</td>
-      <td>2026-10-15</td>
-      <td>PUK0023</td>
-      <td>5</td>
-      <td>0.75</td>
-      <td>3.75</td>
-    </tr>
-    <tr>
-      <td>ATL7841417939</td>
-      <td>2026-10-15</td>
-      <td>PUK0057</td>
-      <td>5</td>
-      <td>0.35</td>
-      <td>1.75</td>
-    </tr>
-    <tr>
-      <td>ATL4180566002</td>
-      <td>2026-10-15</td>
-      <td>PUK0057</td>
-      <td>50</td>
-      <td>0.60</td>
-      <td>30.00</td>
-    </tr>
-    <tr>
-      <td>ATL6765599224</td>
-      <td>2026-10-15</td>
-      <td>PUK0011</td>
-      <td>75</td>
-      <td>0.50</td>
-      <td>37.50</td>
-    </tr>
-    <tr>
-      <td>ATL9042759596</td>
-      <td>2026-10-15</td>
-      <td>PUS0042</td>
-      <td>10</td>
-      <td>0.50</td>
-      <td>5.00</td>
-    </tr>
-    <tr>
-      <td>ATL9279290946</td>
-      <td>2026-10-15</td>
-      <td>PUK0023</td>
-      <td>200</td>
-      <td>0.40</td>
-      <td>80.00</td>
-    </tr>
-    <tr>
-      <td>ATL5221701789</td>
-      <td>2026-10-15</td>
-      <td>PUS0031</td>
-      <td>5</td>
-      <td>0.35</td>
-      <td>1.75</td>
-    </tr>
-    <tr>
-      <td>ATL5871693377</td>
-      <td>2026-10-15</td>
-      <td>PUS0031</td>
-      <td>50</td>
-      <td>0.75</td>
-      <td>37.50</td>
-    </tr>
-    <tr>
-      <td>ATL3479036739</td>
-      <td>2026-10-15</td>
-      <td>PUK0011</td>
-      <td>5</td>
-      <td>0.60</td>
-      <td>3.00</td>
-    </tr>
-    <tr>
-      <td>ATL5915012031</td>
-      <td>2026-10-15</td>
-      <td>PUS0042</td>
-      <td>75</td>
-      <td>0.50</td>
-      <td>37.50</td>
-    </tr>
-    <tr>
-      <td>ATL4097729922</td>
-      <td>2026-10-15</td>
-      <td>PUK0057</td>
-      <td>5</td>
-      <td>0.35</td>
-      <td>1.75</td>
-    </tr>
-    <tr>
-      <td>ATL8691349892</td>
-      <td>2026-10-15</td>
-      <td>PUK0057</td>
-      <td>175</td>
-      <td>0.35</td>
-      <td>61.25</td>
-    </tr>
-    <tr>
-      <td>ATL3377738848</td>
-      <td>2026-10-15</td>
-      <td>PUS0031</td>
-      <td>300</td>
-      <td>0.35</td>
-      <td>105.00</td>
-    </tr>
-    <tr>
-      <td>ATL5366523028</td>
-      <td>2026-10-16</td>
-      <td>PUK0023</td>
-      <td>20</td>
-      <td>0.40</td>
-      <td>8.00</td>
-    </tr>
-    <tr>
-      <td>ATL6504839901</td>
-      <td>2026-10-16</td>
-      <td>PUK0023</td>
-      <td>50</td>
-      <td>0.75</td>
-      <td>37.50</td>
-    </tr>
-    <tr>
-      <td>ATL1783451676</td>
-      <td>2026-10-16</td>
-      <td>PUK0011</td>
-      <td>5</td>
-      <td>0.60</td>
-      <td>3.00</td>
-    </tr>
-    <tr>
-      <td>ATL8798311683</td>
-      <td>2026-10-16</td>
-      <td>PUS0031</td>
-      <td>50</td>
-      <td>0.35</td>
-      <td>17.50</td>
-    </tr>
-    <tr>
-      <td>ATL3880314430</td>
-      <td>2026-10-16</td>
-      <td>PUS0031</td>
-      <td>100</td>
-      <td>0.35</td>
-      <td>35.00</td>
-    </tr>
-    <tr>
-      <td>ATL1356503326</td>
-      <td>2026-10-16</td>
-      <td>PUS0031</td>
+      <td>STL6292209057</td>
+      <td>2026-03-11</td>
+      <td>ALP0103</td>
       <td>250</td>
-      <td>0.35</td>
-      <td>87.50</td>
-    </tr>
-    <tr>
-      <td>ATL3904241434</td>
-      <td>2026-10-16</td>
-      <td>PUK0057</td>
-      <td>150</td>
       <td>0.60</td>
-      <td>90.00</td>
-    </tr>
-    <tr>
-      <td>ATL8073284258</td>
-      <td>2026-10-16</td>
-      <td>PUK0057</td>
-      <td>500</td>
-      <td>0.60</td>
-      <td>300.00</td>
-    </tr>
-    <tr>
-      <td>ATL8249984397</td>
-      <td>2026-10-16</td>
-      <td>PUK0023</td>
-      <td>20</td>
-      <td>0.40</td>
-      <td>8.00</td>
-    </tr>
-    <tr>
-      <td>ATL7708562983</td>
-      <td>2026-10-16</td>
-      <td>PUK0057</td>
-      <td>150</td>
-      <td>0.35</td>
-      <td>52.50</td>
-    </tr>
-    <tr>
-      <td>ATL4885180068</td>
-      <td>2026-10-16</td>
-      <td>PUK0011</td>
-      <td>5</td>
-      <td>0.60</td>
-      <td>3.00</td>
-    </tr>
-    <tr>
-      <td>ATL7062563152</td>
-      <td>2026-10-16</td>
-      <td>PUS0031</td>
-      <td>20</td>
-      <td>0.35</td>
-      <td>7.00</td>
-    </tr>
-    <tr>
-      <td>ATL2424977997</td>
-      <td>2026-10-16</td>
-      <td>PUS0031</td>
-      <td>50</td>
-      <td>0.75</td>
-      <td>37.50</td>
-    </tr>
-    <tr>
-      <td>ATL6969738937</td>
-      <td>2026-10-16</td>
-      <td>PUS0042</td>
-      <td>20</td>
-      <td>0.90</td>
-      <td>18.00</td>
-    </tr>
-    <tr>
-      <td>ATL4130980168</td>
-      <td>2026-10-16</td>
-      <td>PUS0031</td>
-      <td>100</td>
-      <td>0.35</td>
-      <td>35.00</td>
-    </tr>
-    <tr>
-      <td>ATL3542874714</td>
-      <td>2026-10-16</td>
-      <td>PUS0042</td>
-      <td>10</td>
-      <td>0.50</td>
-      <td>5.00</td>
-    </tr>
-    <tr>
-      <td>ATL6190971651</td>
-      <td>2026-10-16</td>
-      <td>PUS0042</td>
-      <td>150</td>
-      <td>0.50</td>
-      <td>75.00</td>
-    </tr>
-    <tr>
-      <td>ATL6940255533</td>
-      <td>2026-10-19</td>
-      <td>PUK0023</td>
-      <td>75</td>
-      <td>0.75</td>
-      <td>56.25</td>
-    </tr>
-    <tr>
-      <td>ATL3350894897</td>
-      <td>2026-10-19</td>
-      <td>PUK0011</td>
-      <td>500</td>
-      <td>0.50</td>
-      <td>250.00</td>
-    </tr>
-    <tr>
-      <td>ATL2306287215</td>
-      <td>2026-10-19</td>
-      <td>PUK0011</td>
-      <td>300</td>
-      <td>0.50</td>
       <td>150.00</td>
     </tr>
     <tr>
-      <td>ATL9149104045</td>
-      <td>2026-10-19</td>
-      <td>PUS0031</td>
-      <td>250</td>
-      <td>0.35</td>
-      <td>87.50</td>
-    </tr>
-    <tr>
-      <td>ATL6470962994</td>
-      <td>2026-10-19</td>
-      <td>PUS0031</td>
-      <td>100</td>
-      <td>0.35</td>
-      <td>35.00</td>
-    </tr>
-    <tr>
-      <td>ATL2381718219</td>
-      <td>2026-10-19</td>
-      <td>PUS0031</td>
-      <td>100</td>
-      <td>0.35</td>
-      <td>35.00</td>
-    </tr>
-    <tr>
-      <td>ATL9621180652</td>
-      <td>2026-10-19</td>
-      <td>PUS0031</td>
-      <td>100</td>
-      <td>0.75</td>
-      <td>75.00</td>
-    </tr>
-    <tr>
-      <td>ATL7745789634</td>
-      <td>2026-10-19</td>
-      <td>PUK0057</td>
-      <td>20</td>
-      <td>0.60</td>
-      <td>11.99</td>
-    </tr>
-    <tr>
-      <td>ATL8193268814</td>
-      <td>2026-10-19</td>
-      <td>PUK0011</td>
-      <td>25</td>
-      <td>0.60</td>
-      <td>15.00</td>
-    </tr>
-    <tr>
-      <td>ATL3972094571</td>
-      <td>2026-10-19</td>
-      <td>PUS0042</td>
-      <td>60</td>
-      <td>0.50</td>
-      <td>30.00</td>
-    </tr>
-    <tr>
-      <td>ATL4594545417</td>
-      <td>2026-10-19</td>
-      <td>PUS0042</td>
-      <td>40</td>
-      <td>0.50</td>
-      <td>20.00</td>
-    </tr>
-    <tr>
-      <td>ATL8488947118</td>
-      <td>2026-10-19</td>
-      <td>PUK0011</td>
-      <td>110</td>
-      <td>0.50</td>
-      <td>55.00</td>
-    </tr>
-    <tr>
-      <td>ATL8054371770</td>
-      <td>2026-10-19</td>
-      <td>PUK0057</td>
-      <td>20</td>
-      <td>0.35</td>
-      <td>7.00</td>
-    </tr>
-    <tr>
-      <td>ATL4445501370</td>
-      <td>2026-10-19</td>
-      <td>PUS0031</td>
-      <td>100</td>
-      <td>0.75</td>
-      <td>75.00</td>
-    </tr>
-    <tr>
-      <td>ATL4017080800</td>
-      <td>2026-10-20</td>
-      <td>PUK0023</td>
-      <td>50</td>
-      <td>0.75</td>
-      <td>37.50</td>
-    </tr>
-    <tr>
-      <td>ATL2013031653</td>
-      <td>2026-10-20</td>
-      <td>PUK0057</td>
+      <td>STL6341783555</td>
+      <td>2026-03-11</td>
+      <td>ALP0101</td>
       <td>10</td>
       <td>0.35</td>
       <td>3.50</td>
     </tr>
     <tr>
-      <td>ATL3738114242</td>
-      <td>2026-10-20</td>
-      <td>PUK0023</td>
-      <td>25</td>
-      <td>0.75</td>
-      <td>18.75</td>
-    </tr>
-    <tr>
-      <td>ATL5222971581</td>
-      <td>2026-10-20</td>
-      <td>PUK0011</td>
-      <td>300</td>
-      <td>0.50</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL3948786536</td>
-      <td>2026-10-20</td>
-      <td>PUK0023</td>
-      <td>500</td>
-      <td>0.75</td>
-      <td>375.00</td>
-    </tr>
-    <tr>
-      <td>ATL4193428065</td>
-      <td>2026-10-20</td>
-      <td>PUS0042</td>
-      <td>45</td>
-      <td>0.90</td>
-      <td>40.50</td>
-    </tr>
-    <tr>
-      <td>ATL9193017960</td>
-      <td>2026-10-20</td>
-      <td>PUK0011</td>
-      <td>200</td>
-      <td>0.60</td>
-      <td>120.00</td>
-    </tr>
-    <tr>
-      <td>ATL7734032631</td>
-      <td>2026-10-20</td>
-      <td>PUS0031</td>
-      <td>200</td>
-      <td>0.75</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL4118171464</td>
-      <td>2026-10-20</td>
-      <td>PUK0023</td>
-      <td>25</td>
-      <td>0.75</td>
-      <td>18.75</td>
-    </tr>
-    <tr>
-      <td>ATL3142607567</td>
-      <td>2026-10-20</td>
-      <td>PUK0057</td>
-      <td>50</td>
-      <td>0.35</td>
-      <td>17.50</td>
-    </tr>
-    <tr>
-      <td>ATL4539151660</td>
-      <td>2026-10-20</td>
-      <td>PUK0011</td>
-      <td>5</td>
-      <td>0.50</td>
-      <td>2.50</td>
-    </tr>
-    <tr>
-      <td>ATL4794411487</td>
-      <td>2026-10-20</td>
-      <td>PUK0057</td>
-      <td>150</td>
-      <td>0.35</td>
-      <td>52.50</td>
-    </tr>
-    <tr>
-      <td>ATL7014841285</td>
-      <td>2026-10-20</td>
-      <td>PUK0023</td>
-      <td>25</td>
-      <td>0.75</td>
-      <td>18.75</td>
-    </tr>
-    <tr>
-      <td>ATL6030485885</td>
-      <td>2026-10-20</td>
-      <td>PUK0023</td>
+      <td>STL8325222092</td>
+      <td>2026-03-11</td>
+      <td>ALP0101</td>
       <td>20</td>
       <td>0.75</td>
       <td>15.00</td>
     </tr>
     <tr>
-      <td>ATL7621938264</td>
-      <td>2026-10-20</td>
-      <td>PUK0011</td>
-      <td>500</td>
-      <td>0.60</td>
-      <td>300.00</td>
-    </tr>
-    <tr>
-      <td>ATL2429676944</td>
-      <td>2026-10-20</td>
-      <td>PUK0023</td>
-      <td>5</td>
-      <td>0.75</td>
-      <td>3.75</td>
-    </tr>
-    <tr>
-      <td>ATL8272375310</td>
-      <td>2026-10-20</td>
-      <td>PUK0057</td>
-      <td>10</td>
-      <td>0.60</td>
-      <td>6.00</td>
-    </tr>
-    <tr>
-      <td>ATL3609007737</td>
-      <td>2026-10-21</td>
-      <td>PUK0023</td>
-      <td>500</td>
-      <td>0.40</td>
-      <td>200.00</td>
-    </tr>
-    <tr>
-      <td>ATL4333884173</td>
-      <td>2026-10-21</td>
-      <td>PUK0011</td>
-      <td>5</td>
-      <td>0.50</td>
-      <td>2.50</td>
-    </tr>
-    <tr>
-      <td>ATL6048157684</td>
-      <td>2026-10-21</td>
-      <td>PUS0042</td>
-      <td>5</td>
-      <td>0.50</td>
-      <td>2.50</td>
-    </tr>
-    <tr>
-      <td>ATL7039631944</td>
-      <td>2026-10-21</td>
-      <td>PUS0031</td>
-      <td>250</td>
-      <td>0.75</td>
-      <td>187.50</td>
-    </tr>
-    <tr>
-      <td>ATL4036050846</td>
-      <td>2026-10-21</td>
-      <td>PUS0031</td>
-      <td>50</td>
-      <td>0.35</td>
-      <td>17.50</td>
-    </tr>
-    <tr>
-      <td>ATL4937517072</td>
-      <td>2026-10-21</td>
-      <td>PUK0011</td>
-      <td>5</td>
-      <td>0.60</td>
-      <td>3.00</td>
-    </tr>
-    <tr>
-      <td>ATL4235605524</td>
-      <td>2026-10-21</td>
-      <td>PUS0031</td>
-      <td>250</td>
-      <td>0.75</td>
-      <td>187.50</td>
-    </tr>
-    <tr>
-      <td>ATL6397978479</td>
-      <td>2026-10-21</td>
-      <td>PUK0057</td>
-      <td>5</td>
-      <td>0.60</td>
-      <td>3.00</td>
-    </tr>
-    <tr>
-      <td>ATL8646851576</td>
-      <td>2026-10-21</td>
-      <td>PUS0031</td>
-      <td>5</td>
-      <td>0.35</td>
-      <td>1.75</td>
-    </tr>
-    <tr>
-      <td>ATL5605661362</td>
-      <td>2026-10-21</td>
-      <td>PUK0011</td>
-      <td>150</td>
-      <td>0.60</td>
+      <td>STL9205284543</td>
+      <td>2026-03-11</td>
+      <td>ALP0102</td>
+      <td>100</td>
+      <td>0.90</td>
       <td>90.00</td>
     </tr>
     <tr>
-      <td>ATL8539810295</td>
-      <td>2026-10-21</td>
-      <td>PUS0031</td>
-      <td>500</td>
+      <td>STL2540492440</td>
+      <td>2026-03-12</td>
+      <td>BET0202</td>
+      <td>50</td>
       <td>0.35</td>
-      <td>175.00</td>
+      <td>17.50</td>
     </tr>
     <tr>
-      <td>ATL1380299417</td>
-      <td>2026-10-21</td>
-      <td>PUK0023</td>
-      <td>100</td>
-      <td>0.75</td>
-      <td>75.00</td>
-    </tr>
-    <tr>
-      <td>ATL5009477006</td>
-      <td>2026-10-22</td>
-      <td>PUS0031</td>
-      <td>200</td>
-      <td>0.75</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL4405469899</td>
-      <td>2026-10-22</td>
-      <td>PUK0057</td>
-      <td>100</td>
-      <td>0.60</td>
-      <td>60.00</td>
-    </tr>
-    <tr>
-      <td>ATL6179479123</td>
-      <td>2026-10-22</td>
-      <td>PUK0011</td>
-      <td>10</td>
-      <td>0.50</td>
-      <td>5.00</td>
-    </tr>
-    <tr>
-      <td>ATL2969380099</td>
-      <td>2026-10-22</td>
-      <td>PUS0031</td>
-      <td>100</td>
-      <td>0.75</td>
-      <td>75.00</td>
-    </tr>
-    <tr>
-      <td>ATL3488944625</td>
-      <td>2026-10-22</td>
-      <td>PUK0057</td>
-      <td>250</td>
-      <td>0.35</td>
-      <td>87.50</td>
-    </tr>
-    <tr>
-      <td>ATL3325489340</td>
-      <td>2026-10-22</td>
-      <td>PUK0057</td>
-      <td>200</td>
-      <td>0.35</td>
-      <td>70.00</td>
-    </tr>
-    <tr>
-      <td>ATL5454967999</td>
-      <td>2026-10-22</td>
-      <td>PUK0011</td>
-      <td>300</td>
-      <td>0.50</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL8657408139</td>
-      <td>2026-10-22</td>
-      <td>PUK0023</td>
-      <td>80</td>
-      <td>0.40</td>
-      <td>32.00</td>
-    </tr>
-    <tr>
-      <td>ATL5311478998</td>
-      <td>2026-10-22</td>
-      <td>PUS0031</td>
-      <td>500</td>
-      <td>0.75</td>
-      <td>375.00</td>
-    </tr>
-    <tr>
-      <td>ATL5145437418</td>
-      <td>2026-10-22</td>
-      <td>PUS0042</td>
+      <td>STL3612617557</td>
+      <td>2026-03-12</td>
+      <td>ALP0103</td>
       <td>20</td>
-      <td>0.90</td>
-      <td>18.00</td>
-    </tr>
-    <tr>
-      <td>ATL1359787442</td>
-      <td>2026-10-22</td>
-      <td>PUK0023</td>
-      <td>120</td>
       <td>0.40</td>
-      <td>48.00</td>
+      <td>8.00</td>
     </tr>
     <tr>
-      <td>ATL6210909704</td>
-      <td>2026-10-22</td>
-      <td>PUK0057</td>
-      <td>25</td>
-      <td>0.60</td>
-      <td>15.00</td>
+      <td>STL5612201744</td>
+      <td>2026-03-12</td>
+      <td>ALP0101</td>
+      <td>50</td>
+      <td>0.35</td>
+      <td>17.50</td>
     </tr>
     <tr>
-      <td>ATL2459093301</td>
-      <td>2026-10-22</td>
-      <td>PUK0057</td>
+      <td>STL6369130994</td>
+      <td>2026-03-12</td>
+      <td>BET0202</td>
+      <td>10</td>
+      <td>0.35</td>
+      <td>3.50</td>
+    </tr>
+    <tr>
+      <td>STL9587244082</td>
+      <td>2026-03-12</td>
+      <td>ALP0101</td>
       <td>300</td>
       <td>0.35</td>
       <td>105.00</td>
     </tr>
     <tr>
-      <td>ATL2357462026</td>
-      <td>2026-10-22</td>
-      <td>PUS0042</td>
-      <td>75</td>
-      <td>0.50</td>
-      <td>37.50</td>
-    </tr>
-    <tr>
-      <td>ATL5563006226</td>
-      <td>2026-10-22</td>
-      <td>PUK0023</td>
-      <td>25</td>
+      <td>STL3019214800</td>
+      <td>2026-03-13</td>
+      <td>BET0201</td>
+      <td>135</td>
       <td>0.75</td>
-      <td>18.75</td>
+      <td>101.25</td>
     </tr>
     <tr>
-      <td>ATL3480775276</td>
-      <td>2026-10-23</td>
-      <td>PUK0057</td>
-      <td>150</td>
-      <td>0.60</td>
-      <td>90.00</td>
-    </tr>
-    <tr>
-      <td>ATL2404775756</td>
-      <td>2026-10-23</td>
-      <td>PUK0011</td>
+      <td>STL8761956684</td>
+      <td>2026-03-13</td>
+      <td>BET0202</td>
       <td>500</td>
       <td>0.60</td>
       <td>300.00</td>
     </tr>
     <tr>
-      <td>ATL2809601107</td>
-      <td>2026-10-23</td>
-      <td>PUK0023</td>
-      <td>300</td>
-      <td>0.40</td>
-      <td>120.00</td>
-    </tr>
-    <tr>
-      <td>ATL4580524209</td>
-      <td>2026-10-23</td>
-      <td>PUS0031</td>
-      <td>500</td>
-      <td>0.35</td>
-      <td>175.00</td>
-    </tr>
-    <tr>
-      <td>ATL4918583946</td>
-      <td>2026-10-23</td>
-      <td>PUK0011</td>
-      <td>20</td>
+      <td>STL7478908722</td>
+      <td>2026-03-16</td>
+      <td>ALP0102</td>
+      <td>75</td>
       <td>0.50</td>
-      <td>10.00</td>
+      <td>37.51</td>
     </tr>
     <tr>
-      <td>ATL9537535252</td>
-      <td>2026-10-23</td>
-      <td>PUS0042</td>
-      <td>60</td>
-      <td>0.50</td>
-      <td>30.00</td>
-    </tr>
-    <tr>
-      <td>ATL4019426544</td>
-      <td>2026-10-23</td>
-      <td>PUS0042</td>
-      <td>240</td>
-      <td>0.50</td>
-      <td>120.00</td>
-    </tr>
-    <tr>
-      <td>ATL2682573177</td>
-      <td>2026-10-23</td>
-      <td>PUK0057</td>
-      <td>150</td>
-      <td>0.60</td>
-      <td>90.00</td>
-    </tr>
-    <tr>
-      <td>ATL1598757923</td>
-      <td>2026-10-23</td>
-      <td>PUK0023</td>
-      <td>5</td>
-      <td>0.40</td>
-      <td>2.00</td>
-    </tr>
-    <tr>
-      <td>ATL5320355016</td>
-      <td>2026-10-23</td>
-      <td>PUS0042</td>
-      <td>25</td>
-      <td>0.50</td>
-      <td>12.50</td>
-    </tr>
-    <tr>
-      <td>ATL8969889465</td>
-      <td>2026-10-23</td>
-      <td>PUS0031</td>
-      <td>50</td>
-      <td>0.75</td>
-      <td>37.50</td>
-    </tr>
-    <tr>
-      <td>ATL6297563018</td>
-      <td>2026-10-23</td>
-      <td>PUK0023</td>
-      <td>500</td>
-      <td>0.75</td>
-      <td>375.01</td>
-    </tr>
-    <tr>
-      <td>ATL9929217770</td>
-      <td>2026-10-23</td>
-      <td>PUK0057</td>
-      <td>10</td>
-      <td>0.60</td>
-      <td>6.00</td>
-    </tr>
-    <tr>
-      <td>ATL8144538571</td>
-      <td>2026-10-23</td>
-      <td>PUK0057</td>
-      <td>100</td>
-      <td>0.35</td>
-      <td>35.00</td>
-    </tr>
-    <tr>
-      <td>ATL2373562166</td>
-      <td>2026-10-26</td>
-      <td>PUK0023</td>
-      <td>500</td>
-      <td>0.40</td>
-      <td>200.00</td>
-    </tr>
-    <tr>
-      <td>ATL4272527568</td>
-      <td>2026-10-26</td>
-      <td>PUK0023</td>
-      <td>250</td>
-      <td>0.75</td>
-      <td>187.50</td>
-    </tr>
-    <tr>
-      <td>ATL9659421823</td>
-      <td>2026-10-26</td>
-      <td>PUS0031</td>
+      <td>STL9218363978</td>
+      <td>2026-03-16</td>
+      <td>BET0201</td>
       <td>200</td>
-      <td>0.35</td>
-      <td>70.00</td>
-    </tr>
-    <tr>
-      <td>ATL2941808721</td>
-      <td>2026-10-26</td>
-      <td>PUS0042</td>
-      <td>5</td>
-      <td>0.90</td>
-      <td>4.50</td>
-    </tr>
-    <tr>
-      <td>ATL4787542257</td>
-      <td>2026-10-26</td>
-      <td>PUS0042</td>
-      <td>300</td>
-      <td>0.90</td>
-      <td>270.00</td>
-    </tr>
-    <tr>
-      <td>ATL4544827848</td>
-      <td>2026-10-26</td>
-      <td>PUK0057</td>
-      <td>95</td>
-      <td>0.35</td>
-      <td>33.25</td>
-    </tr>
-    <tr>
-      <td>ATL1681329654</td>
-      <td>2026-10-26</td>
-      <td>PUK0057</td>
-      <td>300</td>
-      <td>0.60</td>
-      <td>180.00</td>
-    </tr>
-    <tr>
-      <td>ATL2238096696</td>
-      <td>2026-10-26</td>
-      <td>PUK0057</td>
-      <td>20</td>
-      <td>0.35</td>
-      <td>7.00</td>
-    </tr>
-    <tr>
-      <td>ATL2959427202</td>
-      <td>2026-10-26</td>
-      <td>PUK0023</td>
-      <td>250</td>
-      <td>0.75</td>
-      <td>187.50</td>
-    </tr>
-    <tr>
-      <td>ATL4249578070</td>
-      <td>2026-10-26</td>
-      <td>PUS0031</td>
-      <td>150</td>
-      <td>0.75</td>
-      <td>112.50</td>
-    </tr>
-    <tr>
-      <td>ATL5061853263</td>
-      <td>2026-10-26</td>
-      <td>PUK0023</td>
-      <td>85</td>
-      <td>0.40</td>
-      <td>34.00</td>
-    </tr>
-    <tr>
-      <td>ATL1192268103</td>
-      <td>2026-10-26</td>
-      <td>PUS0042</td>
-      <td>25</td>
       <td>0.50</td>
-      <td>12.50</td>
+      <td>100.00</td>
     </tr>
     <tr>
-      <td>ATL1406148024</td>
-      <td>2026-10-26</td>
-      <td>PUK0011</td>
+      <td>STL7688606771</td>
+      <td>2026-03-17</td>
+      <td>BET0201</td>
+      <td>75</td>
+      <td>0.75</td>
+      <td>56.25</td>
+    </tr>
+    <tr>
+      <td>STL8273403366</td>
+      <td>2026-03-17</td>
+      <td>BET0201</td>
+      <td>10</td>
+      <td>0.75</td>
+      <td>7.50</td>
+    </tr>
+    <tr>
+      <td>STL3651968205</td>
+      <td>2026-03-18</td>
+      <td>ALP0103</td>
       <td>20</td>
       <td>0.60</td>
       <td>12.00</td>
     </tr>
     <tr>
-      <td>ATL2096106906</td>
-      <td>2026-10-26</td>
-      <td>PUK0057</td>
-      <td>10</td>
-      <td>0.35</td>
-      <td>3.50</td>
-    </tr>
-    <tr>
-      <td>ATL8471074961</td>
-      <td>2026-10-26</td>
-      <td>PUK0011</td>
-      <td>500</td>
-      <td>0.60</td>
-      <td>300.00</td>
-    </tr>
-    <tr>
-      <td>ATL7373817734</td>
-      <td>2026-10-26</td>
-      <td>PUK0023</td>
+      <td>STL4716265973</td>
+      <td>2026-03-18</td>
+      <td>ALP0103</td>
       <td>25</td>
-      <td>0.40</td>
-      <td>10.01</td>
-    </tr>
-    <tr>
-      <td>ATL6935085939</td>
-      <td>2026-10-26</td>
-      <td>PUK0011</td>
-      <td>80</td>
       <td>0.60</td>
-      <td>48.00</td>
+      <td>15.00</td>
     </tr>
     <tr>
-      <td>ATL7816029165</td>
-      <td>2026-10-27</td>
-      <td>PUK0057</td>
-      <td>250</td>
-      <td>0.60</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL8268712772</td>
-      <td>2026-10-27</td>
-      <td>PUK0057</td>
-      <td>250</td>
-      <td>0.60</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL7766722419</td>
-      <td>2026-10-27</td>
-      <td>PUS0031</td>
-      <td>200</td>
-      <td>0.75</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL5941544618</td>
-      <td>2026-10-27</td>
-      <td>PUS0042</td>
-      <td>50</td>
-      <td>0.90</td>
-      <td>45.00</td>
-    </tr>
-    <tr>
-      <td>ATL4930849472</td>
-      <td>2026-10-27</td>
-      <td>PUK0057</td>
-      <td>25</td>
-      <td>0.35</td>
-      <td>8.75</td>
-    </tr>
-    <tr>
-      <td>ATL5045773082</td>
-      <td>2026-10-27</td>
-      <td>PUK0057</td>
-      <td>300</td>
-      <td>0.60</td>
-      <td>180.00</td>
-    </tr>
-    <tr>
-      <td>ATL4732432309</td>
-      <td>2026-10-27</td>
-      <td>PUS0031</td>
-      <td>200</td>
-      <td>0.35</td>
-      <td>70.00</td>
-    </tr>
-    <tr>
-      <td>ATL9322395191</td>
-      <td>2026-10-27</td>
-      <td>PUK0057</td>
-      <td>20</td>
-      <td>0.35</td>
-      <td>7.00</td>
-    </tr>
-    <tr>
-      <td>ATL5128296009</td>
-      <td>2026-10-27</td>
-      <td>PUK0023</td>
-      <td>20</td>
-      <td>0.40</td>
-      <td>8.00</td>
-    </tr>
-    <tr>
-      <td>ATL1237441363</td>
-      <td>2026-10-27</td>
-      <td>PUK0057</td>
-      <td>100</td>
-      <td>0.60</td>
-      <td>59.99</td>
-    </tr>
-    <tr>
-      <td>ATL2615265833</td>
-      <td>2026-10-27</td>
-      <td>PUK0023</td>
-      <td>25</td>
-      <td>0.40</td>
-      <td>9.99</td>
-    </tr>
-    <tr>
-      <td>ATL6637288418</td>
-      <td>2026-10-27</td>
-      <td>PUS0042</td>
+      <td>STL9350223102</td>
+      <td>2026-03-18</td>
+      <td>BET0202</td>
       <td>500</td>
-      <td>0.50</td>
-      <td>250.00</td>
-    </tr>
-    <tr>
-      <td>ATL1893494459</td>
-      <td>2026-10-27</td>
-      <td>PUK0057</td>
-      <td>100</td>
-      <td>0.60</td>
-      <td>60.00</td>
-    </tr>
-    <tr>
-      <td>ATL6012573903</td>
-      <td>2026-10-27</td>
-      <td>PUK0011</td>
-      <td>250</td>
-      <td>0.60</td>
-      <td>150.00</td>
-    </tr>
-    <tr>
-      <td>ATL2223145520</td>
-      <td>2026-10-27</td>
-      <td>PUK0011</td>
-      <td>25</td>
-      <td>0.50</td>
-      <td>12.50</td>
-    </tr>
-    <tr>
-      <td>ATL2290922843</td>
-      <td>2026-10-27</td>
-      <td>PUS0031</td>
-      <td>75</td>
       <td>0.35</td>
-      <td>26.25</td>
+      <td>175.00</td>
     </tr>
     <tr>
-      <td>ATL9346737089</td>
-      <td>2026-10-27</td>
-      <td>PUK0011</td>
-      <td>150</td>
-      <td>0.60</td>
-      <td>90.00</td>
-    </tr>
-    <tr>
-      <td>ATL2698258364</td>
-      <td>2026-10-27</td>
-      <td>PUS0042</td>
-      <td>500</td>
-      <td>0.90</td>
-      <td>450.00</td>
-    </tr>
-    <tr>
-      <td>ATL4930302175</td>
-      <td>2026-10-27</td>
-      <td>PUS0031</td>
-      <td>50</td>
-      <td>0.35</td>
-      <td>17.50</td>
-    </tr>
-    <tr>
-      <td>ATL6913761715</td>
-      <td>2026-10-28</td>
-      <td>PUK0023</td>
-      <td>5</td>
-      <td>0.40</td>
-      <td>2.00</td>
-    </tr>
-    <tr>
-      <td>ATL1077467141</td>
-      <td>2026-10-28</td>
-      <td>PUS0042</td>
-      <td>75</td>
+      <td>STL4735313433</td>
+      <td>2026-03-19</td>
+      <td>BET0201</td>
+      <td>750</td>
       <td>0.50</td>
-      <td>37.50</td>
+      <td>375.00</td>
     </tr>
     <tr>
-      <td>ATL8393691968</td>
-      <td>2026-10-28</td>
-      <td>PUK0011</td>
-      <td>200</td>
-      <td>0.60</td>
-      <td>120.00</td>
-    </tr>
-    <tr>
-      <td>ATL5125214228</td>
-      <td>2026-10-28</td>
-      <td>PUK0057</td>
-      <td>500</td>
-      <td>0.60</td>
-      <td>300.00</td>
-    </tr>
-    <tr>
-      <td>ATL6771245907</td>
-      <td>2026-10-28</td>
-      <td>PUS0042</td>
-      <td>200</td>
-      <td>0.90</td>
-      <td>180.00</td>
-    </tr>
-    <tr>
-      <td>ATL5617098588</td>
-      <td>2026-10-28</td>
-      <td>PUK0023</td>
-      <td>50</td>
-      <td>0.40</td>
-      <td>20.00</td>
-    </tr>
-    <tr>
-      <td>ATL9565788075</td>
-      <td>2026-10-28</td>
-      <td>PUS0042</td>
-      <td>500</td>
-      <td>0.50</td>
-      <td>250.00</td>
-    </tr>
-    <tr>
-      <td>ATL5319955747</td>
-      <td>2026-10-28</td>
-      <td>PUK0023</td>
-      <td>75</td>
-      <td>0.40</td>
-      <td>30.00</td>
-    </tr>
-    <tr>
-      <td>ATL2244710402</td>
-      <td>2026-10-28</td>
-      <td>PUK0011</td>
-      <td>10</td>
-      <td>0.60</td>
-      <td>6.00</td>
-    </tr>
-    <tr>
-      <td>ATL4116511111</td>
-      <td>2026-10-28</td>
-      <td>PUK0011</td>
-      <td>20</td>
-      <td>0.50</td>
-      <td>10.00</td>
-    </tr>
-    <tr>
-      <td>ATL9589062456</td>
-      <td>2026-10-28</td>
-      <td>PUK0057</td>
-      <td>5</td>
-      <td>0.35</td>
-      <td>1.75</td>
-    </tr>
-    <tr>
-      <td>ATL4612875363</td>
-      <td>2026-10-28</td>
-      <td>PUK0057</td>
-      <td>200</td>
-      <td>0.60</td>
-      <td>119.99</td>
-    </tr>
-    <tr>
-      <td>ATL2257097983</td>
-      <td>2026-10-29</td>
-      <td>PUK0023</td>
-      <td>120</td>
-      <td>0.75</td>
-      <td>90.00</td>
-    </tr>
-    <tr>
-      <td>ATL2431330263</td>
-      <td>2026-10-29</td>
-      <td>PUS0042</td>
-      <td>100</td>
-      <td>0.50</td>
-      <td>50.00</td>
-    </tr>
-    <tr>
-      <td>ATL6059411817</td>
-      <td>2026-10-29</td>
-      <td>PUK0057</td>
-      <td>50</td>
-      <td>0.35</td>
-      <td>17.50</td>
-    </tr>
-    <tr>
-      <td>ATL1325735653</td>
-      <td>2026-10-29</td>
-      <td>PUK0011</td>
-      <td>5</td>
-      <td>0.60</td>
-      <td>3.00</td>
-    </tr>
-    <tr>
-      <td>ATL8903749406</td>
-      <td>2026-10-29</td>
-      <td>PUK0057</td>
-      <td>160</td>
-      <td>0.60</td>
-      <td>96.00</td>
-    </tr>
-    <tr>
-      <td>ATL6952891170</td>
-      <td>2026-10-29</td>
-      <td>PUS0042</td>
-      <td>5</td>
-      <td>0.90</td>
-      <td>4.50</td>
-    </tr>
-    <tr>
-      <td>ATL3312683765</td>
-      <td>2026-10-29</td>
-      <td>PUK0057</td>
+      <td>STL2578662692</td>
+      <td>2026-03-20</td>
+      <td>ALP0101</td>
       <td>100</td>
       <td>0.35</td>
       <td>35.00</td>
     </tr>
     <tr>
-      <td>ATL4132813629</td>
-      <td>2026-10-29</td>
-      <td>PUK0023</td>
-      <td>180</td>
-      <td>0.75</td>
-      <td>135.00</td>
-    </tr>
-    <tr>
-      <td>ATL6397299478</td>
-      <td>2026-10-29</td>
-      <td>PUK0023</td>
-      <td>500</td>
-      <td>0.40</td>
-      <td>200.00</td>
-    </tr>
-    <tr>
-      <td>ATL9765358472</td>
-      <td>2026-10-29</td>
-      <td>PUK0023</td>
-      <td>250</td>
-      <td>0.75</td>
-      <td>187.50</td>
-    </tr>
-    <tr>
-      <td>ATL6439888930</td>
-      <td>2026-10-29</td>
-      <td>PUS0031</td>
-      <td>5</td>
+      <td>STL6315624319</td>
+      <td>2026-03-20</td>
+      <td>BET0202</td>
+      <td>45</td>
       <td>0.35</td>
-      <td>1.75</td>
+      <td>15.75</td>
     </tr>
     <tr>
-      <td>ATL6404817977</td>
-      <td>2026-10-29</td>
-      <td>PUK0057</td>
-      <td>200</td>
-      <td>0.35</td>
-      <td>70.00</td>
-    </tr>
-    <tr>
-      <td>ATL2673578324</td>
-      <td>2026-10-29</td>
-      <td>PUS0042</td>
+      <td>STL8083429496</td>
+      <td>2026-03-20</td>
+      <td>BET0201</td>
       <td>200</td>
       <td>0.50</td>
       <td>100.00</td>
     </tr>
     <tr>
-      <td>ATL7445479259</td>
-      <td>2026-10-29</td>
-      <td>PUS0042</td>
-      <td>5</td>
-      <td>0.90</td>
-      <td>4.50</td>
-    </tr>
-    <tr>
-      <td>ATL1817922126</td>
-      <td>2026-10-29</td>
-      <td>PUK0023</td>
-      <td>500</td>
-      <td>0.40</td>
-      <td>200.00</td>
-    </tr>
-    <tr>
-      <td>ATL8543451376</td>
-      <td>2026-10-30</td>
-      <td>PUS0042</td>
-      <td>200</td>
-      <td>0.90</td>
-      <td>180.00</td>
-    </tr>
-    <tr>
-      <td>ATL2307083695</td>
-      <td>2026-10-30</td>
-      <td>PUS0042</td>
-      <td>80</td>
-      <td>0.90</td>
-      <td>72.00</td>
-    </tr>
-    <tr>
-      <td>ATL7414583252</td>
-      <td>2026-10-30</td>
-      <td>PUK0057</td>
-      <td>150</td>
+      <td>STL2905085701</td>
+      <td>2026-03-23</td>
+      <td>ALP0101</td>
+      <td>325</td>
       <td>0.35</td>
-      <td>52.50</td>
+      <td>113.75</td>
     </tr>
     <tr>
-      <td>ATL2033281026</td>
-      <td>2026-10-30</td>
-      <td>PUS0042</td>
-      <td>200</td>
-      <td>0.90</td>
-      <td>180.00</td>
-    </tr>
-    <tr>
-      <td>ATL8862606852</td>
-      <td>2026-10-30</td>
-      <td>PUK0011</td>
+      <td>STL5305985001</td>
+      <td>2026-03-24</td>
+      <td>BET0202</td>
       <td>500</td>
-      <td>0.60</td>
-      <td>300.00</td>
+      <td>0.35</td>
+      <td>175.00</td>
     </tr>
     <tr>
-      <td>ATL8927672850</td>
-      <td>2026-10-30</td>
-      <td>PUS0031</td>
+      <td>STL1862407093</td>
+      <td>2026-03-25</td>
+      <td>ALP0103</td>
+      <td>250</td>
+      <td>0.60</td>
+      <td>150.00</td>
+    </tr>
+    <tr>
+      <td>STL1306702926</td>
+      <td>2026-03-26</td>
+      <td>BET0201</td>
+      <td>25</td>
+      <td>0.50</td>
+      <td>12.50</td>
+    </tr>
+    <tr>
+      <td>STL6532043071</td>
+      <td>2026-03-27</td>
+      <td>ALP0101</td>
       <td>200</td>
       <td>0.75</td>
       <td>150.00</td>
     </tr>
     <tr>
-      <td>ATL1987135016</td>
-      <td>2026-10-30</td>
-      <td>PUS0042</td>
-      <td>5</td>
-      <td>0.90</td>
-      <td>4.50</td>
-    </tr>
-    <tr>
-      <td>ATL8792654783</td>
-      <td>2026-10-30</td>
-      <td>PUS0042</td>
-      <td>120</td>
-      <td>0.90</td>
-      <td>108.00</td>
-    </tr>
-    <tr>
-      <td>ATL6067750575</td>
-      <td>2026-10-30</td>
-      <td>PUS0042</td>
-      <td>250</td>
-      <td>0.50</td>
-      <td>125.00</td>
-    </tr>
-    <tr>
-      <td>ATL8029106153</td>
-      <td>2026-10-30</td>
-      <td>PUK0011</td>
-      <td>500</td>
-      <td>0.50</td>
-      <td>250.00</td>
-    </tr>
-    <tr>
-      <td>ATL9854828589</td>
-      <td>2026-10-30</td>
-      <td>PUS0031</td>
-      <td>25</td>
+      <td>STL6777473414</td>
+      <td>2026-03-27</td>
+      <td>ALP0101</td>
+      <td>50</td>
       <td>0.35</td>
-      <td>8.75</td>
+      <td>17.50</td>
     </tr>
     <tr>
-      <td>ATL2568084560</td>
-      <td>2026-10-30</td>
-      <td>PUK0011</td>
-      <td>100</td>
-      <td>0.60</td>
-      <td>60.00</td>
-    </tr>
-    <tr>
-      <td>ATL1980078615</td>
-      <td>2026-10-30</td>
-      <td>PUS0042</td>
+      <td>STL6834555633</td>
+      <td>2026-03-27</td>
+      <td>ALP0101</td>
       <td>25</td>
-      <td>0.90</td>
-      <td>22.50</td>
+      <td>0.75</td>
+      <td>18.75</td>
     </tr>
     <tr>
-      <td>ATL7912809310</td>
-      <td>2026-10-30</td>
-      <td>PUS0031</td>
-      <td>110</td>
+      <td>STL9697414638</td>
+      <td>2026-03-27</td>
+      <td>BET0202</td>
+      <td>50</td>
       <td>0.35</td>
-      <td>38.50</td>
-    </tr>
-    <tr>
-      <td>ATL9716476169</td>
-      <td>2026-10-30</td>
-      <td>PUK0011</td>
-      <td>100</td>
-      <td>0.50</td>
-      <td>50.00</td>
+      <td>17.50</td>
     </tr>
   </tbody>
 </table></div></details>

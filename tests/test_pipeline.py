@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent.parent))
+import pytest
 
 import pandas as pd
 from recon import run_reconciliation
@@ -70,18 +71,29 @@ def test_full_run_on_real_data():
     st = pd.read_csv(DATA / "settlement_data.csv")
     all_breaks, lines_result, *_ = run_reconciliation(ex, st)
     counts = lines_result["outcome"].value_counts()
-    assert counts["AFFIRM"] == 335
-    assert counts["ALREADY_AFFIRMED"] == 328
-    assert len(all_breaks) == 31
+    assert counts["AFFIRM"] == 55
+    assert counts["ALREADY_AFFIRMED"] == 70
+    assert len(all_breaks) == 29
 
 
 def test_period_run_matches_full_run():
     ex = pd.read_csv(DATA / "exchange_data.csv")
     st = pd.read_csv(DATA / "settlement_data.csv")
     _, full, *_ = run_reconciliation(ex, st)
-    _, week, *_ = run_reconciliation(ex, st, date_from="2026-09-08", date_to="2026-09-14")
-    part = full[(full["trade_date"] >= "2026-09-08") & (full["trade_date"] <= "2026-09-14")]
+    _, week, *_ = run_reconciliation(ex, st, date_from="2026-03-02", date_to="2026-03-27")
+    part = full[(full["trade_date"] >= "2026-03-02") & (full["trade_date"] <= "2026-03-27")]
     pd.testing.assert_series_equal(
         part.set_index("reference_id")["outcome"].sort_index(),
         week.set_index("reference_id")["outcome"].sort_index())
 
+def test_unknown_exchange():
+    trades = pd.DataFrame([trade("T1",10,exchange = "NOT_IN_MAP")])
+    lines  = pd.DataFrame([line("L1",10,settlement_exchange_code = "NOT_IN_MAP")])
+    with pytest.raises(ValueError,match='exchange'):
+        run_reconciliation(trades,lines)
+
+def test_unknown_product():
+    trades = pd.DataFrame([trade("T1",10,product_code = "NOT_IN_MAP")])
+    lines  = pd.DataFrame([line("L1",10,settlement_contract_code = "NOT_IN_MAP")])
+    with pytest.raises(ValueError):
+        run_reconciliation(trades,lines)

@@ -32,6 +32,26 @@ def main():
         exchange_data, settlement_data,
         date_from=args.date_from, date_to=args.date_to, clients=args.clients)
 
+    if args.date_from or args.date_to :
+        date_min = min(pd.to_datetime(exchange_data['trade_date']).min(),pd.to_datetime(settlement_data['trade_date']).min())
+        date_max = max(pd.to_datetime(exchange_data['trade_date']).max(),pd.to_datetime(settlement_data['trade_date']).max())
+        
+        start = pd.to_datetime(args.date_from) if args.date_from else date_min
+        end   = pd.to_datetime(args.date_to) if args.date_to else date_max
+        if start > end:
+            parser.error(f"Period start {start:%Y-%m-%d} is after period end {end:%Y-%m-%d}.")
+
+        if end < date_min or start > date_max:
+            parser.error(f"No data in the period {start:%Y-%m-%d}..{end:%Y-%m-%d}. "
+                         f"Data covers {date_min:%Y-%m-%d}..{date_max:%Y-%m-%d}.")
+
+        if start < date_min : 
+            print(f"Warning: period starts {start:%Y-%m-%d}, data starts {date_min:%Y-%m-%d}.")
+
+        if end > date_max:
+            print(f"Warning: period ends {end:%Y-%m-%d}, data ends {date_max:%Y-%m-%d}")
+
+        
     OUT.mkdir(exist_ok=True)
 
     affirm = lines_result[lines_result["outcome"] == "AFFIRM"]

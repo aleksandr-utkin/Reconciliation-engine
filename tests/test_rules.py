@@ -32,7 +32,7 @@ def test_mismatch_reason_is_passed_through():
 
 def make_row(**kw):
     base = {"_merge": "both", "trade_volume": 100, "line_volume": 100,
-            "trade_rate": 0.5, "line_rate": 0.5,
+            "trade_rate_max": 0.5,"trade_rate_min" :0.5, "line_rate_max": 0.5,"line_rate_min": 0.5,
             "trade_revenue": 50.0, "line_amount": 50.0, "line_count": 1}
     base.update(kw)
     return base
@@ -53,3 +53,12 @@ def test_volume_difference():
 def test_amount_at_risk_is_difference_for_volume_diff():
     row = {"break_type": "VOLUME_DIFF", "trade_revenue": 150.0, "line_amount": 187.5}
     assert amount_at_risk(row) == 37.5
+
+
+def test_mixed_trade_rates_flagged_when_everything_else_matches():
+    row = make_row(trade_rate_min =0.4)
+    assert group_reason(row) == "MIXED_TRADE_RATES"
+
+def test_mixed_line_rates_flagged_when_everything_else_matches():
+    row = make_row(line_rate_min = 0.4)
+    assert group_reason(row) == 'MIXED_LINE_RATES'
