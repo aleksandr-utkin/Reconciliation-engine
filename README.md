@@ -19,7 +19,7 @@ results are  written to `output`:
 
 Optional filters:
  * date_from : date_to (example: `python run.py --from 2026-09-08 --to 2026-09-14`)
- * clients (example: `python run.py --clients PUK0011 PUS0031`)
+ * clients (example: `python run.py --clients ALP0101 ALP0103`)
 
 ## Tests
 ```
