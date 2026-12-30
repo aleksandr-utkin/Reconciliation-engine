@@ -1,6 +1,6 @@
 ## Small give-up fee reconciliation engine
 
-The engine checks give-up fees in settlement's platform data against exchange data (our data) and says which lines can be affirmed and which are breaks. The engine never changes anything, all initial files are left the same.
+The engine checks give-up fees in settlement platform's data against exchange data (our data) and says which lines can be affirmed and which are breaks. The engine never changes anything, all initial files are left the same.
 Python version is 3.14.5
 
 
